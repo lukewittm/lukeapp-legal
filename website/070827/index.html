@@ -1,115 +1,187 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Save the Date — Lukas &amp; Celine</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbfaf7">
+<title>Lukas &amp; Celine, 07.08.2027</title>
+<link rel="preload" href="fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/parisienne-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/hero-poster.jpg" as="image">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="locked">
 
-  <!-- Save-the-date card, sits behind the gate -->
-  <div id="site-content">
-    <main>
-      <div class="castle-wrap">
-        <img src="assets/schloss-faber-castell.png" alt="Schloss Faber-Castell, Stein bei Nürnberg">
-      </div>
+<!-- Zweige, einmal definiert und mehrfach verwendet -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7c3a6"/><stop offset="1" stop-color="#7f8f72"/></linearGradient>
+    <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dfcc"/><stop offset="1" stop-color="#9aa98c"/></linearGradient>
+    <linearGradient id="leafC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8d3cf"/><stop offset="1" stop-color="#bfa09a"/></linearGradient>
+    <filter id="wash" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>
+    </filter>
+    <symbol id="sprig" viewBox="0 0 200 320">
+      <g filter="url(#wash)">
+        <path d="M100 318 C 96 250, 108 190, 98 130 C 90 80, 104 40, 112 6" fill="none" stroke="#7d8a6c" stroke-width="1.1" stroke-linecap="round"/>
+        <ellipse cx="80" cy="262" rx="9" ry="21" transform="rotate(-48 80 262)" fill="url(#leafA)" opacity=".85"/>
+        <ellipse cx="120" cy="236" rx="8" ry="20" transform="rotate(44 120 236)" fill="url(#leafB)" opacity=".9"/>
+        <ellipse cx="82" cy="200" rx="8" ry="19" transform="rotate(-52 82 200)" fill="url(#leafB)" opacity=".85"/>
+        <ellipse cx="118" cy="170" rx="7.5" ry="18" transform="rotate(48 118 170)" fill="url(#leafA)" opacity=".8"/>
+        <ellipse cx="80" cy="136" rx="7" ry="17" transform="rotate(-40 80 136)" fill="url(#leafA)" opacity=".75"/>
+        <ellipse cx="120" cy="104" rx="6.5" ry="15" transform="rotate(50 120 104)" fill="url(#leafB)" opacity=".85"/>
+        <ellipse cx="92" cy="72" rx="6" ry="14" transform="rotate(-36 92 72)" fill="url(#leafB)" opacity=".8"/>
+        <ellipse cx="122" cy="44" rx="5" ry="12" transform="rotate(40 122 44)" fill="url(#leafA)" opacity=".7"/>
+        <ellipse cx="111" cy="12" rx="4" ry="9" transform="rotate(12 111 12)" fill="url(#leafB)" opacity=".7"/>
+        <path d="M80 262 L98 276 M120 236 L101 250 M82 200 L99 214 M118 170 L100 182 M80 136 L97 150 M120 104 L101 116 M92 72 L103 84" stroke="#7d8a6c" stroke-width=".6" opacity=".7"/>
+      </g>
+    </symbol>
+    <symbol id="bloom" viewBox="0 0 120 120">
+      <g filter="url(#wash)" opacity=".9">
+        <ellipse cx="60" cy="38" rx="17" ry="24" fill="url(#leafC)" opacity=".75"/>
+        <ellipse cx="60" cy="38" rx="17" ry="24" transform="rotate(72 60 60)" fill="url(#leafC)" opacity=".7"/>
+        <ellipse cx="60" cy="38" rx="17" ry="24" transform="rotate(144 60 60)" fill="url(#leafC)" opacity=".75"/>
+        <ellipse cx="60" cy="38" rx="17" ry="24" transform="rotate(216 60 60)" fill="url(#leafC)" opacity=".7"/>
+        <ellipse cx="60" cy="38" rx="17" ry="24" transform="rotate(288 60 60)" fill="url(#leafC)" opacity=".75"/>
+        <circle cx="60" cy="60" r="7" fill="#c8a17a" opacity=".8"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
 
-      <h1 data-i18n="headline">Wir sagen Ja!</h1>
-      <div class="save-the-date-label" data-i18n="saveTheDateLabel">Save the Date</div>
-
-      <div class="divider" aria-hidden="true">
-        <span class="divider-line divider-line-left"></span>
-        <span class="divider-diamond"></span>
-        <span class="divider-line divider-line-right"></span>
-      </div>
-
-      <div class="couple-names" data-i18n="coupleNames">Lukas &amp; Celine</div>
-      <div class="wedding-date-label" data-i18n="weddingDateLabel">Wir heiraten am 07. August 2027</div>
-
-      <p class="video-intro-line" data-i18n="videoIntroLine">Jede Reise beginnt mit der Suche nach dem perfekten Ort. Wir haben ihn gefunden – und möchten euch in diesem Video daran teilhaben lassen:</p>
-
-      <div class="video-wrapper">
-        <iframe class="video-embed" data-i18n-title="videoTitle" src="https://www.youtube-nocookie.com/embed/Sw1Jog7TY4o?rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
-
-      <p class="intro-line" data-i18n="introLine">Nur das Datum steht schon fest — den Rest liefert euch bald unsere Brieftaube.</p>
-      <div class="venue-line" data-i18n="venueLine">Schloss Faber-Castell · Stein bei Nürnberg</div>
-
-      <button id="rsvp-open" class="rsvp-button" type="button" data-i18n="rsvpButton">RSVP</button>
-      <div class="footnote" data-i18n="footnote">Weitere Infos folgen bald.</div>
-    </main>
+<!-- Einstieg -->
+<div class="gate" id="gate">
+  <button class="lang" type="button" data-lang-toggle>EN</button>
+  <div class="gate-inner">
+    <svg class="gate-sprig l" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="gate-sprig r" aria-hidden="true"><use href="#sprig"/></svg>
+    <p class="mono">Lukas &amp; Celine</p>
+    <p class="gate-date">07.08.2027</p>
+    <form class="gate-form" id="gateForm" novalidate>
+      <label for="code" data-i18n="gate.label">Bitte gebt euren Code ein</label>
+      <div class="cells" id="cells" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <input id="code" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]*" aria-describedby="gateMsg">
+      <p class="gate-msg" id="gateMsg" role="alert"></p>
+    </form>
   </div>
+</div>
 
-  <!-- RSVP dialog -->
-  <div id="rsvp-modal" class="modal" hidden>
-    <div class="modal-backdrop" id="rsvp-backdrop"></div>
-    <div class="modal-content" role="dialog" aria-modal="true">
-      <button id="rsvp-close" class="modal-close" type="button" data-i18n-aria="closeModal">&times;</button>
+<div class="site" id="site">
+  <header class="nav" id="nav">
+    <a class="logo" href="#top" aria-label="Lukas und Celine, zum Anfang">Lukas &amp; Celine</a>
+    <nav class="links" id="links">
+      <a href="#film" data-i18n="nav.film">Film</a>
+      <a href="#ort" data-i18n="nav.place">Ort</a>
+      <a href="#hotel" data-i18n="nav.stay">Hotel</a>
+      <button class="lang" type="button" data-lang-toggle>EN</button>
+    </nav>
+  </header>
 
-      <div id="rsvp-success" class="rsvp-success" hidden>
-        <div class="rsvp-success-title" data-i18n="rsvpSuccessTitle">Danke!</div>
-        <p data-i18n="rsvpSuccessBody">Wir freuen uns riesig auf euch.</p>
+  <main>
+    <!-- Hero: das Schloss aus eurem Film -->
+    <section class="hero" id="top">
+      <div class="hero-media" id="heroMedia">
+        <video id="heroVideo" muted playsinline loop preload="auto" poster="media/hero-poster.jpg" aria-hidden="true">
+          <source src="media/hero-mobil.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)">
+          <source src="media/hero.mp4" type="video/mp4">
+        </video>
       </div>
-
-      <form id="rsvp-form">
-        <div class="rsvp-title" data-i18n="rsvpTitle">RSVP</div>
-        <div class="rsvp-subtitle" data-i18n="rsvpSubtitle">Sagt uns kurz Bescheid</div>
-
-        <div id="guest-fields">
-          <input type="text" id="guest-1" name="guest1" class="guest-input" data-i18n-placeholder="guestNamePrimary" placeholder="Name" required>
-        </div>
-        <button type="button" id="add-guest" class="add-guest-btn" data-i18n="addGuest">+ Gast hinzufügen</button>
-
-        <div class="attendance-toggle">
-          <button type="button" id="attend-yes" class="attend-btn" data-i18n="attending">Ja, wir feiern mit!</button>
-          <button type="button" id="attend-no" class="attend-btn" data-i18n="notAttending">Schade, wir können nicht</button>
-        </div>
-        <input type="hidden" id="attending-value" name="attending">
-
-        <button type="submit" class="rsvp-submit" data-i18n="rsvpSubmit">Absenden</button>
-        <p id="rsvp-error" class="rsvp-error" data-i18n="rsvpError" hidden></p>
-      </form>
-    </div>
-  </div>
-
-  <!-- Gate / PIN screen -->
-  <div id="gate-shell" class="gate-shell">
-    <div class="gate-backdrop"></div>
-
-    <button id="lang-toggle" class="corner-btn corner-btn-left" type="button">EN</button>
-    <button id="reset-gate" class="corner-btn corner-btn-right" type="button" data-i18n-title="resetTitle" hidden>&#8635;</button>
-
-    <div class="gate-leaves" role="img" aria-label="Schloss-Tor">
-      <div id="leaf-left" class="gate-leaf gate-leaf-left">
-        <div class="leaf-edge-shadow leaf-edge-shadow-left"></div>
-        <div class="leaf-shade"></div>
+      <div class="hero-veil"></div>
+      <div class="hero-copy">
+        <h1 class="hero-title" aria-label="Lukas und Celine"><span class="n">Lukas</span> <span class="n amp">&amp;</span> <span class="n">Celine</span></h1>
+        <p class="hero-sub" data-i18n="hero.sub">7. August 2027, Schloss Faber-Castell</p>
       </div>
-      <div id="leaf-right" class="gate-leaf gate-leaf-right">
-        <div class="leaf-edge-shadow leaf-edge-shadow-right"></div>
-        <div class="leaf-shade"></div>
-      </div>
-    </div>
+      <a class="scroll" href="#story"><span data-i18n="hint">Weiter</span></a>
+    </section>
 
-    <div id="keypad-group" class="keypad-group">
-      <div class="welcome-panel">
-        <div class="welcome-title" data-i18n="welcomeTitle">Willkommen</div>
-        <div class="welcome-subtitle" data-i18n="pinLabel">PIN eingeben</div>
+    <!-- Einleitung -->
+    <section class="story" id="story">
+      <svg class="sprig s1" data-float="0.12" aria-hidden="true"><use href="#sprig"/></svg>
+      <div class="story-text fade">
+        <p class="dropcap" data-i18n="story.p1">Wir heiraten. Am 7. August 2027 sagen wir im Schloss Faber-Castell in Stein Ja zueinander, und wir wünschen uns nichts mehr, als diesen Tag mit euch zu teilen.</p>
+        <p class="quiet" data-i18n="story.p2">Hier findet ihr alles, was ihr für den Tag wissen müsst. Wir ergänzen die Seite nach und nach.</p>
+        <p class="sign">Lukas &amp; Celine</p>
       </div>
-      <div class="pin-dots">
-        <span class="pin-dot" data-dot="0"></span>
-        <span class="pin-dot" data-dot="1"></span>
-        <span class="pin-dot" data-dot="2"></span>
-        <span class="pin-dot" data-dot="3"></span>
-      </div>
-      <div class="keypad" id="keypad"></div>
-    </div>
-  </div>
+    </section>
 
-  <script src="js/i18n.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
+    <!-- Countdown als Satz -->
+    <section class="count" aria-label="Countdown">
+      <p class="count-line fade" role="timer" id="countLine"></p>
+    </section>
+
+    <!-- Bilder aus dem Film -->
+    <section class="gallery" aria-label="Fotos von uns">
+      <figure class="ph g1" data-par="0.06"><img src="media/kuss.jpg" alt="Lukas und Celine küssen sich unter einem weißen Vorhang" loading="lazy"></figure>
+      <figure class="ph g2" data-par="-0.05"><img src="media/mauer.jpg" alt="Lukas und Celine vor einer alten Sandsteinmauer" loading="lazy"></figure>
+      <figure class="ph g3" data-par="0.08"><img src="media/abend.jpg" alt="Lukas und Celine an einem Sommerabend im Garten" loading="lazy"></figure>
+    </section>
+
+    <!-- Film -->
+    <section class="film" id="film">
+      <div class="film-frame fade" id="filmFrame">
+        <img src="media/drohne.jpg" alt="" class="film-poster">
+        <div id="filmSlot"></div>
+        <button class="film-play" id="filmBtn" type="button" aria-label="Unseren Save-the-Date-Film abspielen" data-i18n-aria="film.aria">
+          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="circ" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+            <text><textPath href="#circ" id="ringText">Save the Date ✦ Film ansehen ✦ Save the Date ✦ Film ansehen ✦</textPath></text>
+          </svg>
+          <span class="tri"></span>
+        </button>
+      </div>
+      <p class="film-cap fade"><span data-i18n="film.h">Unser Save the Date</span><small data-i18n="film.note">Beim Abspielen wird das Video von YouTube geladen.</small></p>
+    </section>
+
+    <!-- Ort -->
+    <section class="place" id="ort">
+      <figure class="ph place-img" data-par="0.05"><img src="media/schloss.jpg" alt="Schloss Faber-Castell von der Wiese aus" loading="lazy"></figure>
+      <div class="place-text">
+        <h2 class="fade" data-i18n="place.h">Der Ort</h2>
+        <p class="body fade" data-i18n="place.p">Das Neue Schloss wurde Anfang des 20. Jahrhunderts als Zuhause für ein frisch verheiratetes Paar gebaut. Für uns gibt es keinen schöneren Ort, um diese Geschichte fortzusetzen.</p>
+        <address class="fade">Schloss Faber-Castell<br>Nürnberger Straße 2<br>90546 Stein</address>
+        <a class="link fade" href="https://www.google.com/maps/search/?api=1&amp;query=Schloss+Faber-Castell+Stein" target="_blank" rel="noopener" data-i18n="place.map">Route planen</a>
+
+        <h3 class="fade" data-i18n="park.h">Parken</h3>
+        <!-- TODO: Mit der Location klären, ob beide Plätze am 7. August nutzbar sind. -->
+        <ul class="lots fade">
+          <li><b>P1</b><span data-i18n="park.p1">Kleiner Parkplatz an der Nürnberger Straße, direkt am Schloss.</span></li>
+          <li><b>P2</b><span data-i18n="park.p2">Großer Parkplatz beim Museum Alte Mine, ein paar Minuten zu Fuß.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Hotel -->
+    <section class="hotel" id="hotel">
+      <svg class="sprig s4" data-float="0.1" aria-hidden="true"><use href="#sprig"/></svg>
+      <h2 class="fade" data-i18n="stay.h">Übernachten</h2>
+      <p class="hotel-name fade">Novina Hotel Südwestpark</p>
+      <p class="body center fade" data-i18n="stay.p">Etwa 1,3 Kilometer vom Schloss, zu Fuß oder mit dem Taxi. Wir stimmen gerade die Zimmer mit dem Hotel ab und brauchen dafür eure Nächte.</p>
+      <dl class="facts fade">
+        <div><dt data-i18n="stay.addr">Adresse</dt><dd>Südwestpark 5, 90449 Nürnberg</dd></div>
+        <div><dt data-i18n="stay.tel">Telefon</dt><dd><a href="tel:+4991167060">0911 67060</a></dd></div>
+      </dl>
+      <div class="btns fade">
+        <a class="btn" href="zimmer/" data-i18n="stay.rooms">Zimmerbedarf melden</a>
+        <a class="link" href="https://www.novina-hotels.de/novina-hotel-suedwestpark-nuernberg/" target="_blank" rel="noopener" data-i18n="stay.site">Hotelseite</a>
+      </div>
+    </section>
+
+    <!-- Abschluss -->
+    <section class="end">
+      <figure class="ph end-img" data-par="0.04"><img src="media/vorhang.jpg" alt="Lukas im blauen Anzug und Celine zwischen weißen Vorhängen" loading="lazy"></figure>
+      <p class="end-script fade" data-i18n="end.big">Wir freuen uns auf euch</p>
+      <p class="quiet center fade" data-i18n="end.p">Ablauf, Dresscode und alles Weitere folgen hier.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="logo small">Lukas &amp; Celine</span>
+    <span>07.08.2027</span>
+  </footer>
+</div>
+
+<script src="main.js"></script>
 </body>
 </html>

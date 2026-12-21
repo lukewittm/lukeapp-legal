@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zimmerbedarf – Lukas &amp; Celine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4f1e6;
+    --paper-dark: #ebe6d4;
+    --ink: #1d2340;
+    --ink-soft: #4a5070;
+    --sage: #7d8a4e;
+    --bordeaux: #7c2a35;
+    --line: rgba(29, 35, 64, 0.22);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  main { max-width: 620px; margin: 0 auto; padding: 56px 24px 72px; }
+  header { text-align: center; margin-bottom: 40px; }
+  .names { font-family: "Parisienne", cursive; font-size: 46px; line-height: 1.1; margin: 0 0 10px; }
+  .kicker { letter-spacing: 0.32em; text-transform: uppercase; font-size: 14px; color: var(--ink-soft); margin: 0; }
+  .rule { width: 56px; height: 1px; background: var(--bordeaux); margin: 22px auto; border: 0; }
+  .intro { color: var(--ink-soft); margin: 0 0 8px; }
+  .deadline { color: var(--bordeaux); font-weight: 600; margin: 0; }
+  form { margin-top: 8px; }
+  fieldset { border: 0; border-top: 1px solid var(--line); padding: 22px 0 6px; margin: 0; }
+  legend { letter-spacing: 0.22em; text-transform: uppercase; font-size: 13px; color: var(--ink-soft); padding: 0 10px 0 0; }
+  label { display: block; }
+  .field { margin-bottom: 18px; }
+  .field > span { display: block; font-size: 16px; color: var(--ink-soft); margin-bottom: 4px; }
+  input[type="text"], select, textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 10px 12px;
+  }
+  textarea { min-height: 92px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--sage); outline-offset: 1px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .row.two { grid-template-columns: repeat(2, 1fr); }
+  .option {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 14px; margin-bottom: 10px;
+    border: 1px solid var(--line); border-radius: 2px;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+  }
+  .option:has(input:checked) { border-color: var(--bordeaux); background: rgba(124, 42, 53, 0.06); }
+  .option input { margin-top: 6px; accent-color: var(--bordeaux); }
+  .option strong { font-weight: 600; }
+  .option small { display: block; color: var(--ink-soft); font-size: 15px; }
+  .hidden { display: none; }
+  .hp { position: absolute; left: -9999px; }
+  button {
+    display: block; width: 100%; margin-top: 26px;
+    font: inherit; letter-spacing: 0.22em; text-transform: uppercase; font-size: 15px;
+    color: #f8f3e6; background: var(--bordeaux);
+    border: 0; border-radius: 2px; padding: 16px; cursor: pointer;
+  }
+  button:hover { background: #65202a; }
+  button:disabled { opacity: 0.55; cursor: default; }
+  .msg { text-align: center; margin-top: 22px; min-height: 1.4em; }
+  .msg.err { color: var(--bordeaux); }
+  .done { text-align: center; padding: 40px 0; }
+  .done .names { font-size: 38px; }
+  footer { text-align: center; margin-top: 44px; font-size: 15px; color: var(--ink-soft); }
+  footer a { color: var(--ink-soft); }
+  @media (max-width: 480px) {
+    body { font-size: 18px; }
+    .names { font-size: 40px; }
+    .row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="names">Lukas &amp; Celine</p>
+    <p class="kicker">Zimmerbedarf</p>
+    <hr class="rule">
+    <p class="intro">Damit wir im Hotel die richtige Anzahl an Zimmern reservieren können, brauchen wir von euch noch eine kurze Rückmeldung.</p>
+    <p class="deadline" id="deadline" hidden></p>
+  </header>
+
+  <div id="done" class="done" hidden>
+    <p class="names">Danke!</p>
+    <p>Wir haben eure Angaben erhalten und melden uns, sobald die Zimmer feststehen.</p>
+  </div>
+
+  <form id="form" novalidate>
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="_subject" value="Zimmerbedarf Hochzeit">
+
+    <fieldset>
+      <legend>Wer seid ihr?</legend>
+      <label class="field"><span>Name (bei mehreren Personen bitte alle Namen)</span>
+        <input type="text" name="name" required autocomplete="name"></label>
+      <label class="field"><span>E-Mail oder Telefon für Rückfragen (optional)</span>
+        <input type="text" name="kontakt" autocomplete="email"></label>
+      <div class="row two">
+        <label class="field"><span>Erwachsene</span>
+          <select name="erwachsene">
+            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+          </select></label>
+        <label class="field"><span>Kinder</span>
+          <select name="kinder">
+            <option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+          </select></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Welche Nächte?</legend>
+      <label class="option"><input type="radio" name="naechte" value="Freitag bis Sonntag (2 Nächte)" required>
+        <span><strong>Freitag bis Sonntag</strong><small>zwei Nächte, Anreise am 6. August</small></span></label>
+      <label class="option"><input type="radio" name="naechte" value="Samstag bis Sonntag (1 Nacht)">
+        <span><strong>Samstag bis Sonntag</strong><small>eine Nacht, Anreise am 7. August</small></span></label>
+      <label class="option"><input type="radio" name="naechte" value="Keine Übernachtung">
+        <span><strong>Wir brauchen kein Zimmer</strong><small>wir sorgen selbst für die Übernachtung</small></span></label>
+    </fieldset>
+
+    <fieldset id="rooms">
+      <legend>Welche Zimmer?</legend>
+      <div class="row">
+        <label class="field"><span>Einzelzimmer</span>
+          <select name="einzelzimmer"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></label>
+        <label class="field"><span>Doppelzimmer</span>
+          <select name="doppelzimmer"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+        <label class="field"><span>Kinderbett</span>
+          <select name="kinderbett"><option selected>0</option><option>1</option><option>2</option></select></label>
+      </div>
+      <label class="field"><span>Anmerkungen, zum Beispiel Barrierefreiheit oder Wünsche</span>
+        <textarea name="anmerkung"></textarea></label>
+    </fieldset>
+
+    <button type="submit" id="send">Absenden</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <footer>Fragen? Schreib uns einfach direkt.</footer>
+</main>
+
+<script>
+  // Hier vor dem Veröffentlichen eintragen:
+  var FORMSPREE_ENDPOINT = "https://formspree.io/f/meeyegwj";
+  var DEADLINE_TEXT = ""; // zum Beispiel "Bitte bis zum 15. Januar zurückmelden."
+
+  var form = document.getElementById("form");
+  var msg = document.getElementById("msg");
+  var send = document.getElementById("send");
+  var rooms = document.getElementById("rooms");
+
+  if (DEADLINE_TEXT) {
+    var d = document.getElementById("deadline");
+    d.textContent = DEADLINE_TEXT;
+    d.hidden = false;
+  }
+
+  form.addEventListener("change", function () {
+    var v = (form.elements["naechte"].value || "");
+    rooms.classList.toggle("hidden", v === "Keine Übernachtung");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    msg.className = "msg";
+    msg.textContent = "";
+
+    if (!form.elements["name"].value.trim()) {
+      msg.className = "msg err";
+      msg.textContent = "Bitte trag deinen Namen ein.";
+      form.elements["name"].focus();
+      return;
+    }
+    if (!form.elements["naechte"].value) {
+      msg.className = "msg err";
+      msg.textContent = "Bitte wähle aus, welche Nächte ihr braucht.";
+      return;
+    }
+    if (FORMSPREE_ENDPOINT.indexOf("DEINE_FORM_ID") !== -1) {
+      msg.className = "msg err";
+      msg.textContent = "Das Formular ist noch nicht verbunden.";
+      return;
+    }
+
+    send.disabled = true;
+    send.textContent = "Wird gesendet";
+
+    fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      body: new FormData(form)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      form.hidden = true;
+      document.getElementById("done").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }).catch(function () {
+      send.disabled = false;
+      send.textContent = "Absenden";
+      msg.className = "msg err";
+      msg.textContent = "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.";
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+(function () {
+  "use strict";
+
+  var CODE = "0708";
+  var WEDDING = new Date("2027-08-07T00:00:00+02:00");
+  var VIDEO_ID = "Sw1Jog7TY4o";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+
+  /* ---------------------------------------------------------- Texte */
+  var T = {
+    de: {
+      "gate.label": "Bitte gebt euren Code ein", "gate.err": "Dieser Code passt leider nicht.",
+      "nav.film": "Film", "nav.place": "Ort", "nav.stay": "Hotel",
+      "hero.sub": "7. August 2027, Schloss Faber-Castell", "hint": "Weiter",
+      "story.p1": "Wir heiraten. Am 7. August 2027 sagen wir im Schloss Faber-Castell in Stein Ja zueinander, und wir wünschen uns nichts mehr, als diesen Tag mit euch zu teilen.",
+      "story.p2": "Hier findet ihr alles, was ihr für den Tag wissen müsst. Wir ergänzen die Seite nach und nach.",
+      
+            "film.h": "Unser Save the Date", "film.note": "Beim Abspielen wird das Video von YouTube geladen.", "film.aria": "Unseren Save-the-Date-Film abspielen",
+      "ring": "Save the Date \u2726 Film ansehen \u2726 Save the Date \u2726 Film ansehen \u2726",
+      "place.h": "Der Ort", "place.p": "Das Neue Schloss wurde Anfang des 20. Jahrhunderts als Zuhause für ein frisch verheiratetes Paar gebaut. Für uns gibt es keinen schöneren Ort, um diese Geschichte fortzusetzen.",
+      "place.map": "Route planen", "park.h": "Parken",
+      "park.p1": "Kleiner Parkplatz an der Nürnberger Straße, direkt am Schloss.", "park.p2": "Großer Parkplatz beim Museum Alte Mine, ein paar Minuten zu Fuß.",
+      "stay.h": "Übernachten", "stay.p": "Etwa 1,3 Kilometer vom Schloss, zu Fuß oder mit dem Taxi. Wir stimmen gerade die Zimmer mit dem Hotel ab und brauchen dafür eure Nächte.",
+      "stay.addr": "Adresse", "stay.tel": "Telefon", "stay.rooms": "Zimmerbedarf melden", "stay.site": "Zur Hotelseite",
+      "end.big": "Wir freuen uns auf euch", "end.p": "Ablauf, Dresscode und alles Weitere folgen hier."
+    },
+    en: {
+      "gate.label": "Please enter your code", "gate.err": "That code does not match.",
+      "nav.film": "Film", "nav.place": "Venue", "nav.stay": "Hotel",
+      "hero.sub": "7 August 2027, Schloss Faber-Castell", "hint": "Scroll",
+      "story.p1": "We are getting married. On 7 August 2027 we will say yes to each other at Schloss Faber-Castell in Stein, and nothing would make us happier than sharing this day with you.",
+      "story.p2": "Here you will find everything you need to know about the day. We will keep adding to this page.",
+      
+            "film.h": "Our save the date", "film.note": "The video is loaded from YouTube when you press play.", "film.aria": "Play our save the date film",
+      "ring": "Save the Date \u2726 Watch the film \u2726 Save the Date \u2726 Watch the film \u2726",
+      "place.h": "The venue", "place.p": "The New Castle was built in the early 20th century as a home for a newly married couple. We cannot think of a better place to carry on that story.",
+      "place.map": "Get directions", "park.h": "Parking",
+      "park.p1": "Small car park on Nürnberger Straße, right by the castle.", "park.p2": "Large car park by the Alte Mine museum, a few minutes on foot.",
+      "stay.h": "Where to stay", "stay.p": "About 1.3 kilometres from the castle, on foot or by taxi. We are arranging rooms with the hotel and need to know your nights.",
+      "stay.addr": "Address", "stay.tel": "Phone", "stay.rooms": "Tell us your room needs", "stay.site": "Hotel website",
+      "end.big": "We can't wait to see you", "end.p": "The schedule, dress code and everything else will follow here."
+    }
+  };
+  var lang = "de";
+  function applyLang() {
+    var d = T[lang];
+    document.documentElement.lang = lang;
+    all("[data-i18n]").forEach(function (el) { var v = d[el.getAttribute("data-i18n")]; if (v != null) el.textContent = v; });
+    all("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", d[el.getAttribute("data-i18n-aria")]); });
+    all("[data-lang-toggle]").forEach(function (b) { b.textContent = lang === "de" ? "EN" : "DE"; });
+    $("ringText").textContent = d.ring;
+    if ($("gateMsg") && $("gateMsg").textContent) $("gateMsg").textContent = d["gate.err"];
+  }
+  all("[data-lang-toggle]").forEach(function (b) { b.addEventListener("click", function () { lang = lang === "de" ? "en" : "de"; applyLang(); lastKey = ""; tick(); }); });
+
+  /* ---------------------------------------------------------- Video */
+  var video = $("heroVideo");
+  (function pickSource() {
+    var mobile = window.matchMedia("(max-width: 700px) and (orientation: portrait)").matches;
+    video.innerHTML = "";
+    video.src = mobile ? "media/hero-mobil.mp4" : "media/hero.mp4";
+    video.poster = mobile ? "media/hero-mobil-poster.jpg" : "media/hero-poster.jpg";
+  })();
+  function playVideo() { if (reduce) return; var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+
+  /* ---------------------------------------------------------- Einstieg */
+  var gate = $("gate"), input = $("code"), cells = all("#cells span"), form = $("gateForm"), site = $("site");
+  function paint() {
+    var v = input.value;
+    cells.forEach(function (c, i) {
+      c.className = (i < v.length ? "full" : "") + (i === v.length && document.activeElement === input ? " cur" : "");
+      if (i < v.length) { if (!c.firstChild) c.innerHTML = "<i>" + v[i] + "</i>"; } else c.innerHTML = "";
+    });
+  }
+  input.addEventListener("input", function () {
+    input.value = input.value.replace(/\D/g, "").slice(0, 4);
+    $("gateMsg").textContent = ""; paint();
+    if (input.value.length === 4) setTimeout(check, 250);
+  });
+  input.addEventListener("focus", paint); input.addEventListener("blur", paint);
+  gate.addEventListener("click", function (e) { if (!e.target.closest(".lang")) input.focus(); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); check(); });
+  function check() {
+    if (input.value === CODE) return open();
+    $("gateMsg").textContent = T[lang]["gate.err"];
+    form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+    setTimeout(function () { input.value = ""; paint(); }, 500);
+  }
+  function enter() {
+    document.body.classList.remove("locked");
+    site.classList.add("visible");
+    playVideo();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { site.classList.add("go"); }); });
+  }
+  function open() {
+    try { sessionStorage.setItem("lc-open", "1"); } catch (e) {}
+    input.blur(); gate.classList.add("done");
+    playVideo();
+    setTimeout(function () { enter(); gate.classList.add("leaving"); }, 500);
+    setTimeout(function () { gate.remove(); }, 2300);
+  }
+  var wasOpen = false;
+  try { wasOpen = sessionStorage.getItem("lc-open") === "1"; } catch (e) {}
+  if (wasOpen) { gate.remove(); enter(); } else { input.focus({ preventScroll: true }); paint(); }
+
+  /* ---------------------------------------------------------- Countdown als Satz */
+  var line = $("countLine"), prevNums = {};
+  function num(key, n) {
+    var str = String(n), old = prevNums[key]; prevNums[key] = str;
+    return "<b>" + str.split("").map(function (c, i) { return '<span class="dg' + (old && old[i] !== c && !reduce ? " tick" : "") + '">' + c + "</span>"; }).join("") + "</b>";
+  }
+  var lastKey = "";
+  function tick() {
+    var s = Math.floor(Math.max(0, WEDDING - new Date()) / 1000);
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    var key = lang + d + "-" + h + "-" + m;
+    if (key === lastKey) return; lastKey = key;
+    if (lang === "de") line.innerHTML = "Noch " + num("d", d) + (d === 1 ? " Tag, " : " Tage, ") + num("h", h) + (h === 1 ? " Stunde" : " Stunden") + " und " + num("m", m) + (m === 1 ? " Minute" : " Minuten") + ", bis wir uns das Ja geben.";
+    else line.innerHTML = num("d", d) + (d === 1 ? " day, " : " days, ") + num("h", h) + (h === 1 ? " hour" : " hours") + " and " + num("m", m) + (m === 1 ? " minute" : " minutes") + " until we say yes.";
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------------------------------------------------------- Scrollen */
+  var nav = $("nav"), hero = $("top"), heroMedia = $("heroMedia"), heroCopy = document.querySelector(".hero-copy");
+  var reveals = all(".fade, .ph, .sprig, .bloom");
+  var floats = all("[data-float]").map(function (el) { return { el: el, k: parseFloat(el.getAttribute("data-float")), base: getComputedStyle(el).transform, y: 0 }; });
+  var pars = all("[data-par]").map(function (el) { return { el: el, img: el.querySelector("img"), k: parseFloat(el.getAttribute("data-par")), y: 0 }; });
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!site.classList.contains("visible")) return;
+    var y = scrollY, vh = innerHeight, t = now / 1000;
+    nav.classList.toggle("solid", y > vh * 0.82);
+
+    if (reveals.length) {
+      reveals = reveals.filter(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * 0.9 && r.bottom > 0) { el.classList.add("in"); return false; }
+        return true;
+      });
+    }
+    if (reduce) return;
+
+    // Hero: Video bleibt leicht zurück, Schrift löst sich nach oben auf
+    if (y < vh * 1.2) {
+      var p = clamp(y / vh, 0, 1);
+      heroMedia.style.transform = "translate3d(0," + (y * 0.35).toFixed(1) + "px,0)";
+      heroCopy.style.transform = "translate3d(0," + (-y * 0.18).toFixed(1) + "px,0)";
+      heroCopy.style.opacity = (1 - p * 1.3).toFixed(3);
+      heroCopy.style.filter = p > .02 ? "blur(" + (p * 6).toFixed(1) + "px)" : "none";
+    }
+
+    // Zweige schweben und wiegen sich
+    floats.forEach(function (f, i) {
+      var r = f.el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var c = (r.top + r.height / 2 - vh / 2);
+      f.y = lerp(f.y, -c * f.k, 0.08);
+      var sway = Math.sin(t * 0.6 + i * 1.7) * 3;
+      f.el.style.transform = (f.base !== "none" ? f.base + " " : "") + "translate3d(0," + f.y.toFixed(1) + "px,0) rotate(" + sway.toFixed(2) + "deg)";
+    });
+
+    // Bilder gleiten langsamer als die Seite
+    pars.forEach(function (p) {
+      if (!p.el.classList.contains("in")) return;
+      var r = p.el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var c = (r.top + r.height / 2 - vh / 2) / vh;
+      p.y = lerp(p.y, -c * p.k * 100, 0.1);
+      p.img.style.transform = "translate3d(0," + p.y.toFixed(2) + "%,0)";
+    });
+  }
+  requestAnimationFrame(frame);
+
+  // Bild-Übergang nur beim ersten Einblenden, danach übernimmt die Parallaxe
+  pars.forEach(function (p) {
+    p.img.addEventListener("transitionend", function (e) { if (e.propertyName === "transform") p.img.style.transition = "opacity 2.4s cubic-bezier(.22,.61,.2,1)"; });
+  });
+
+  /* ---------------------------------------------------------- Film */
+  $("filmBtn").addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + VIDEO_ID + "?autoplay=1&rel=0";
+    f.title = "Save the Date"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+    $("filmSlot").appendChild(f); $("filmFrame").classList.add("open");
+  });
+
+  applyLang();
+})();
