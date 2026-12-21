@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lukas & Celine//Hochzeit//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hochzeit-20270807@lukeapp.de
+DTSTAMP:20261221T190000Z
+DTSTART:20270807T110000Z
+DTEND:20270808T000000Z
+SUMMARY:Hochzeit Lukas & Celine
+LOCATION:Neues Schloss Faber-Castell\, Rednitzstraße 2a\, 90547 Stein
+DESCRIPTION:13:00 Ankommen\, 13:30 Trauung im Schlossgarten. Alle Infos: https://lukeapp.de/website/070827/
+URL:https://lukeapp.de/website/070827/
+END:VEVENT
+END:VCALENDAR
