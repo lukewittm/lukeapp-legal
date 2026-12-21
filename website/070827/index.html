@@ -114,16 +114,19 @@
 
     <!-- Der Tag -->
     <section class="day" id="tag">
-      <h2 class="fade" data-i18n="day.h">Der Tag</h2>
-      <ol class="timeline fade">
-        <li><span class="t">13:00</span><div><b data-i18n="day.0">Ankommen</b><p data-i18n="day.0p">Wir treffen uns am Schloss.</p></div></li>
-        <li><span class="t">13:30</span><div><b data-i18n="day.1">Trauung im Schlossgarten</b><p data-i18n="day.1p">Wir sagen Ja.</p></div></li>
-        <li><span class="t" data-i18n="day.2t">ab ca. 14:30</span><div><b data-i18n="day.2">Sektempfang</b><p data-i18n="day.2p">Anstoßen, Gruppenfotos und Zeit füreinander.</p></div></li>
-        <li><span class="t" data-i18n="day.3t">Nachmittag</span><div><b data-i18n="day.3">Kaffee und Hochzeitstorte</b><p data-i18n="day.3p">Mit Kuchenbuffet.</p></div></li>
-        <li><span class="t" data-i18n="day.4t">Abend</span><div><b data-i18n="day.4">Grillbuffet</b><p data-i18n="day.4p">Sagt uns gern vorher, wenn ihr etwas nicht essen könnt.</p></div></li>
-        <li><span class="t" data-i18n="day.5t">Danach</span><div><b data-i18n="day.5">Eröffnungstanz und Party</b><p data-i18n="day.5p">Bis tief in die Nacht.</p></div></li>
-      </ol>
-      <p class="quiet center fade" data-i18n="day.note">Die genauen Uhrzeiten ergänzen wir, sobald alles feststeht.</p>
+      <figure class="ph day-img" data-par="0.05"><img src="media/schlossgarten.jpg" alt="Das Neue Schloss Faber-Castell mit dem Schlossgarten, in dem die Trauung stattfindet" loading="lazy"></figure>
+      <div class="day-text">
+        <h2 class="fade" data-i18n="day.h">Der Tag</h2>
+        <ol class="timeline fade">
+          <li><span class="t">13:00</span><div><b data-i18n="day.0">Ankommen</b> <span data-i18n="day.0p">Wir treffen uns am Schloss.</span></div></li>
+          <li><span class="t">13:30</span><div><b data-i18n="day.1">Trauung im Schlossgarten</b> <span data-i18n="day.1p">Wir sagen Ja.</span></div></li>
+          <li><span class="t" data-i18n="day.2t">ab 14:30</span><div><b data-i18n="day.2">Sektempfang</b> <span data-i18n="day.2p">Anstoßen, Gruppenfotos und Zeit füreinander.</span></div></li>
+          <li><span class="t" data-i18n="day.3t">später</span><div><b data-i18n="day.3">Kaffee und Hochzeitstorte</b> <span data-i18n="day.3p">Mit Kuchenbuffet.</span></div></li>
+          <li><span class="t" data-i18n="day.4t">abends</span><div><b data-i18n="day.4">Grillbuffet</b> <span data-i18n="day.4p">Sagt uns gern vorher, wenn ihr etwas nicht essen könnt.</span></div></li>
+          <li><span class="t" data-i18n="day.5t">danach</span><div><b data-i18n="day.5">Eröffnungstanz und Party</b> <span data-i18n="day.5p">Bis tief in die Nacht.</span></div></li>
+        </ol>
+        <p class="quiet fade" data-i18n="day.note">Die genauen Uhrzeiten ergänzen wir, sobald alles feststeht.</p>
+      </div>
       <aside class="aside fade">
         <p class="aside-h" data-i18n="civil.h">Am Rande</p>
         <p data-i18n="civil.p">Standesamtlich heiraten wir schon am 17. Juli 2027 im Welserschloss Neunhof. Wer mag, kann danach bei Familie Wittmann im Garten mit uns anstoßen. Das ist ganz ohne Verpflichtung, wir freuen uns einfach über jeden, der vorbeischaut.</p>
@@ -190,17 +193,16 @@
     <!-- Gut zu wissen -->
     <section class="know" id="hinweise">
       <h2 class="fade" data-i18n="know.h">Gut zu wissen</h2>
-      <ul class="know-list fade">
-        <li data-i18n="know.dress">Einen Dresscode gibt es nicht. Kommt so, wie ihr euch wohlfühlt, gerne farbenfroh.</li>
-        <li data-i18n="know.rain">Bei Regen weichen wir in weitere Räume im Schloss aus. Für alles ist gesorgt.</li>
-        <li data-i18n="know.kids">Braucht ihr etwas für eure Kinder, sagt uns einfach Bescheid.</li>
-        <li data-i18n="know.gift">Das schönste Geschenk ist, dass ihr diesen Tag mit uns verbringt. Wer uns trotzdem etwas schenken möchte: Über einen kleinen Zuschuss für unsere gemeinsame Zukunft freuen wir uns sehr.</li>
-        <li data-i18n="know.1">Wir feiern im Wintergarten und im Speisezimmer des Neuen Schlosses, mit Terrasse und Schlosspark. Bei schönem Wetter sind wir viel draußen.</li>
-        <li data-i18n="know.2">Bitte parkt nur auf den gekennzeichneten Parkplätzen, nicht im Innenhof und nicht auf den Wiesen.</li>
-        <li data-i18n="know.3">Konfetti, Reis, Wunderkerzen und echte Kerzen sind im Schloss nicht erlaubt.</li>
-        <li data-i18n="know.4">Drinnen gilt Rauchverbot. Geraucht wird draußen.</li>
-        <li data-i18n="know.5">Ab 22 Uhr wird es draußen ruhiger, gefeiert wird drinnen weiter.</li>
-      </ul>
+      <dl class="know-grid fade">
+        <div><dt data-i18n="kl.dress">Dresscode</dt><dd data-i18n="know.dress">Einen Dresscode gibt es nicht. Kommt so, wie ihr euch wohlfühlt, gerne farbenfroh.</dd></div>
+        <div><dt data-i18n="kl.rain">Bei Regen</dt><dd data-i18n="know.rain">Weichen wir in weitere Räume im Schloss aus. Für alles ist gesorgt.</dd></div>
+        <div><dt data-i18n="kl.kids">Kinder</dt><dd data-i18n="know.kids">Braucht ihr etwas für eure Kinder, sagt uns einfach Bescheid.</dd></div>
+        <div><dt data-i18n="kl.gift">Geschenke</dt><dd data-i18n="know.gift">Das schönste Geschenk ist, dass ihr diesen Tag mit uns verbringt. Wer uns trotzdem etwas schenken möchte: Über einen kleinen Zuschuss für unsere gemeinsame Zukunft freuen wir uns sehr.</dd></div>
+        <div><dt data-i18n="kl.rooms">Wo wir feiern</dt><dd data-i18n="know.1">Im Wintergarten und im Speisezimmer des Neuen Schlosses, mit Terrasse und Schlosspark.</dd></div>
+        <div><dt data-i18n="kl.park">Parken</dt><dd data-i18n="know.2">Bitte nur auf den gekennzeichneten Parkplätzen, nicht im Innenhof und nicht auf den Wiesen.</dd></div>
+        <div><dt data-i18n="kl.house">Im Schloss</dt><dd data-i18n="know.3">Kein Konfetti, kein Reis, keine Wunderkerzen und keine echten Kerzen. Geraucht wird draußen.</dd></div>
+        <div><dt data-i18n="kl.night">Ab 22 Uhr</dt><dd data-i18n="know.5">Wird es draußen ruhiger, gefeiert wird drinnen weiter.</dd></div>
+      </dl>
     </section>
 
     <!-- Ansprechpartner -->
