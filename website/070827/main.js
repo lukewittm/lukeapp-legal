@@ -247,4 +247,52 @@
   });
 
   applyLang();
+
+  /* ---------------------------------------------------------- Feiner Funkenstaub am Mauszeiger (nur mit Maus) */
+  (function () {
+    if (reduce || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var cv = document.createElement("canvas"); cv.className = "dust"; cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    var cx = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2), W = 0, H = 0;
+    function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener("resize", size);
+    function sprite(r, g, b) {
+      var c = document.createElement("canvas"); c.width = c.height = 32; var x = c.getContext("2d");
+      var gr = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.18, "rgba(" + r + "," + g + "," + b + ",.95)");
+      gr.addColorStop(.5, "rgba(" + r + "," + g + "," + b + ",.32)"); gr.addColorStop(1, "rgba(" + r + "," + g + "," + b + ",0)");
+      x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return c;
+    }
+    var SPR = [sprite(201, 169, 110), sprite(201, 169, 110), sprite(214, 186, 140), sprite(176, 137, 138)];
+    var parts = [], px = -1, py = -1, running = false;
+    addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var x = e.clientX, y = e.clientY;
+      if (px >= 0) {
+        var d = Math.hypot(x - px, y - py), n = Math.min(2, Math.floor(d / 14));
+        for (var k = 0; k < n && parts.length < 70; k++) {
+          var f = Math.random();
+          parts.push({ x: px + (x - px) * f + (Math.random() - .5) * 8, y: py + (y - py) * f + (Math.random() - .5) * 8,
+            vx: (Math.random() - .5) * .35, vy: .15 + Math.random() * .45, l: 1, d: .008 + Math.random() * .012,
+            s: 6 + Math.random() * 11, spr: SPR[(Math.random() * SPR.length) | 0], tw: Math.random() < .16, ph: Math.random() * 6.3 });
+        }
+      }
+      px = x; py = y;
+      if (!running && parts.length) { running = true; requestAnimationFrame(draw); }
+    }, { passive: true });
+    function draw(now) {
+      cx.clearRect(0, 0, W, H);
+      for (var i = parts.length - 1; i >= 0; i--) {
+        var p = parts[i];
+        p.x += p.vx + Math.sin(now / 600 + p.ph) * .12; p.y += p.vy; p.vx *= .99; p.l -= p.d;
+        if (p.l <= 0) { parts.splice(i, 1); continue; }
+        var a = Math.sin(p.l * Math.PI) * (.6 + .4 * Math.sin(now / 180 + p.ph)), s = p.s * (.55 + .45 * p.l);
+        cx.globalAlpha = Math.max(0, a);
+        cx.drawImage(p.spr, p.x - s / 2, p.y - s / 2, s, s);
+        if (p.tw) { cx.globalAlpha = a * .5; cx.fillStyle = "#c9a96e"; cx.fillRect(p.x - s * .7, p.y - .25, s * 1.4, .5); cx.fillRect(p.x - .25, p.y - s * .7, .5, s * 1.4); }
+      }
+      cx.globalAlpha = 1;
+      if (parts.length) requestAnimationFrame(draw); else { running = false; cx.clearRect(0, 0, W, H); }
+    }
+  })();
 })();
