@@ -17,14 +17,13 @@
       "gate.label": "Bitte gebt euren Code ein", "gate.err": "Dieser Code passt leider nicht.",
       "nav.film": "Film", "nav.place": "Ort", "nav.stay": "Hotel", "nav.day": "Der Tag",
       "day.h": "Der Tag", "day.0": "Ankommen", "day.0p": "Wir treffen uns am Schloss.", "day.1": "Trauung im Schlossgarten", "day.1p": "Wir sagen Ja.",
-      "day.2t": "ab 14:30", "day.2": "Sektempfang", "day.2p": "Anstoßen, Gruppenfotos und Zeit füreinander.",
-      "day.3t": "später", "day.3": "Kaffee und Hochzeitstorte", "day.3p": "Mit Kuchenbuffet.",
-      "day.4t": "abends", "day.4": "Grillbuffet", "day.4p": "Sagt uns gern vorher, wenn ihr etwas nicht essen könnt.",
-      "day.5t": "danach", "day.5": "Eröffnungstanz und Party", "day.5p": "Bis tief in die Nacht.",
-      "day.note": "Die genauen Uhrzeiten ergänzen wir, sobald alles feststeht.",
+      "day.2": "Sektempfang", "day.2p": "Anstoßen und Zeit füreinander.",
+      "day.3": "Hochzeitstorte und Kaffee", "day.3p": "Mit Kuchenbuffet.",
+      "day.4": "Fotos und Spiele", "day.4p": "Gruppenfotos im Schlosspark und Zeit für eure Überraschungen.",
+      "day.5": "Abendessen", "day.5p": "Grillbuffet. Sagt uns gern vorher, wenn ihr etwas nicht essen könnt.",
+      "day.6t": "danach", "day.6": "Party", "day.6p": "Open End.",
       "hero.sub": "7. August 2027, Schloss Faber-Castell", "hint": "Weiter",
       "story.p1": "Wir heiraten. Am 7. August 2027 sagen wir im Schloss Faber-Castell in Stein Ja zueinander, und wir wünschen uns nichts mehr, als diesen Tag mit euch zu teilen.",
-      "story.p2": "Hier findet ihr alles, was ihr für den Tag wissen müsst. Wir ergänzen die Seite nach und nach.",
       
             "film.h": "Unser Save the Date", "film.note": "Beim Abspielen wird das Video von YouTube geladen.", "film.aria": "Unseren Save-the-Date-Film abspielen",
       "ring": "Save the Date \u2726 Film ansehen \u2726 Save the Date \u2726 Film ansehen \u2726",
@@ -48,20 +47,19 @@
       "know.3": "Kein Konfetti, kein Reis, keine Wunderkerzen und keine echten Kerzen. Geraucht wird draußen.",
       "know.4": "Drinnen gilt Rauchverbot. Geraucht wird draußen.",
       "know.5": "Wird es draußen ruhiger, gefeiert wird drinnen weiter.",
-      "end.big": "Wir freuen uns auf euch", "end.p": "Ablauf, Dresscode und alles Weitere folgen hier."
+      "end.big": "Wir freuen uns auf euch"
     },
     en: {
       "gate.label": "Please enter your code", "gate.err": "That code does not match.",
       "nav.film": "Film", "nav.place": "Venue", "nav.stay": "Hotel", "nav.day": "The day",
       "day.h": "The day", "day.0": "Arrival", "day.0p": "We meet at the castle.", "day.1": "Ceremony in the castle garden", "day.1p": "We say yes.",
-      "day.2t": "from 2:30", "day.2": "Champagne reception", "day.2p": "Toasts, group photos and time together.",
-      "day.3t": "later", "day.3": "Coffee and wedding cake", "day.3p": "With a cake buffet.",
-      "day.4t": "evening", "day.4": "Barbecue buffet", "day.4p": "Let us know in advance if there is anything you cannot eat.",
-      "day.5t": "after", "day.5": "First dance and party", "day.5p": "Until late into the night.",
-      "day.note": "We will add the exact times once everything is confirmed.",
+      "day.2": "Champagne reception", "day.2p": "Toasts and time together.",
+      "day.3": "Wedding cake and coffee", "day.3p": "With a cake buffet.",
+      "day.4": "Photos and games", "day.4p": "Group photos in the castle park and time for your surprises.",
+      "day.5": "Dinner", "day.5p": "Barbecue buffet. Let us know in advance if there is anything you cannot eat.",
+      "day.6t": "after", "day.6": "Party", "day.6p": "Until late.",
       "hero.sub": "7 August 2027, Schloss Faber-Castell", "hint": "Scroll",
       "story.p1": "We are getting married. On 7 August 2027 we will say yes to each other at Schloss Faber-Castell in Stein, and nothing would make us happier than sharing this day with you.",
-      "story.p2": "Here you will find everything you need to know about the day. We will keep adding to this page.",
       
             "film.h": "Our save the date", "film.note": "The video is loaded from YouTube when you press play.", "film.aria": "Play our save the date film",
       "ring": "Save the Date \u2726 Watch the film \u2726 Save the Date \u2726 Watch the film \u2726",
@@ -85,7 +83,7 @@
       "know.3": "No confetti, rice, sparklers or real candles. Smoking is outdoors only.",
       "know.4": "No smoking inside. Smoking is fine outdoors.",
       "know.5": "Things get quieter outside, and the party continues indoors.",
-      "end.big": "We can't wait to see you", "end.p": "The schedule, dress code and everything else will follow here."
+      "end.big": "We can't wait to see you"
     }
   };
   var lang = "de";
