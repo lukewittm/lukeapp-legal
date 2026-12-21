@@ -42,8 +42,8 @@
       "civil.h": "Am Rande",
       "civil.p": "Standesamtlich heiraten wir schon am 17. Juli 2027 im Welserschloss Neunhof. Wer mag, kann danach bei Familie Wittmann im Garten mit uns anstoßen. Das ist ganz ohne Verpflichtung, wir freuen uns einfach über jeden, der vorbeischaut.",
       "ppl.h": "Eure Ansprechpartner", "ppl.p": "Ob Fragen, Spiele, Reden oder Überraschungen: Meldet euch gern bei unseren Trauzeugen.",
-      "ppl.ph": "Foto folgt", "ppl.contact": "Kontakt folgt", "ppl.c.name": "Name folgt", "ppl.l.name": "Name folgt",
-      "ppl.c.role": "Trauzeugin von Celine", "ppl.l.role": "Trauzeuge von Lukas",
+      "ppl.ph": "Foto folgt", "ppl.wa": "Nachricht schreiben", "ppl.contact": "Kontakt folgt", "ppl.c.name": "Name folgt", "ppl.l.name": "Name folgt",
+      "ppl.c.role": "Trauzeugin von Celine", "ppl.l.role": "Trauzeugen von Lukas",
       "know.1": "Im Wintergarten und im Speisezimmer des Neuen Schlosses, mit Terrasse und Schlosspark.",
       "know.2": "Bitte nur auf den gekennzeichneten Parkplätzen, nicht im Innenhof und nicht auf den Wiesen.",
       "know.3": "Kein Konfetti, kein Reis, keine Wunderkerzen und keine echten Kerzen. Geraucht wird draußen.",
@@ -79,9 +79,9 @@
       "know.gift": "The best gift is spending this day with us. If you would still like to give us something, a small contribution towards our future together would make us very happy.",
       "civil.h": "A little note",
       "civil.p": "We will already have our civil wedding on 17 July 2027 at Welserschloss Neunhof. Anyone who likes can join us afterwards for a toast in the Wittmann family garden. There is no obligation at all, we are simply happy about everyone who drops by.",
-      "ppl.h": "Your contacts", "ppl.p": "Questions, games, speeches or surprises: please get in touch with our best man and maid of honour.",
-      "ppl.ph": "Photo to follow", "ppl.contact": "Contact to follow", "ppl.c.name": "Name to follow", "ppl.l.name": "Name to follow",
-      "ppl.c.role": "Celine's maid of honour", "ppl.l.role": "Lukas's best man",
+      "ppl.h": "Your contacts", "ppl.p": "Questions, games, speeches or surprises: please get in touch with our maid of honour and best men.",
+      "ppl.ph": "Photo to follow", "ppl.wa": "Send a message", "ppl.contact": "Contact to follow", "ppl.c.name": "Name to follow", "ppl.l.name": "Name to follow",
+      "ppl.c.role": "Celine's maid of honour", "ppl.l.role": "Lukas's best men",
       "know.1": "In the conservatory and dining room of the New Castle, with the terrace and castle park.",
       "know.2": "Only in the marked spaces, please, not in the courtyard and not on the lawns.",
       "know.3": "No confetti, rice, sparklers or real candles. Smoking is outdoors only.",
@@ -139,7 +139,21 @@
     document.body.classList.remove("locked");
     site.classList.add("visible");
     playVideo();
+    showNumbers();
     requestAnimationFrame(function () { requestAnimationFrame(function () { site.classList.add("go"); }); });
+  }
+  /* Nummern erst nach dem Code zeigen, als WhatsApp-Link */
+  function showNumbers() {
+    all("a.wa[data-n]").forEach(function (a) {
+      var h = a.getAttribute("data-n"), n = "";
+      for (var i = 0; i < h.length; i += 2) n += String.fromCharCode(parseInt(h.substr(i, 2), 16) ^ CODE.charCodeAt((i / 2) % 4) ^ (37 + i / 2));
+      var name = a.parentNode.querySelector("b").textContent;
+      var msg = lang === "en" ? "Hi " + name + ", I have a question about Lukas & Celine's wedding: " : "Hi " + name + ", ich hab eine Frage zur Hochzeit von Lukas & Celine: ";
+      a.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(msg);
+      a.removeAttribute("data-n");
+      a.firstChild.textContent = "0" + n.slice(2, 5) + " " + n.slice(5);
+      a.firstChild.removeAttribute("data-i18n");
+    });
   }
   function open() {
     try { sessionStorage.setItem("lc-open", "1"); } catch (e) {}
