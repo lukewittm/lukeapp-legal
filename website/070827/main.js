@@ -138,7 +138,6 @@
     site.classList.add("visible");
     playVideo();
     showNumbers();
-    setTimeout(measureTl, 50);
     requestAnimationFrame(function () { requestAnimationFrame(function () { site.classList.add("go"); }); });
   }
   /* Nummern erst nach dem Code zeigen, als WhatsApp-Link */
@@ -159,7 +158,7 @@
     input.blur(); gate.classList.add("done");
     playVideo();
     setTimeout(function () { enter(); gate.classList.add("leaving"); }, 500);
-    setTimeout(function () { gate.remove(); }, 3000);
+    setTimeout(function () { gate.remove(); }, 2300);
   }
   var wasOpen = false;
   try { wasOpen = sessionStorage.getItem("lc-open") === "1"; } catch (e) {}
@@ -184,24 +183,7 @@
 
   /* ---------------------------------------------------------- Scrollen */
   var nav = $("nav"), hero = $("top"), heroMedia = $("heroMedia"), heroCopy = document.querySelector(".hero-copy");
-  var reveals = all(".fade, .ph, .sprig, .bloom, .write");
-
-  /* Faden durch den Ablauf */
-  var tl = document.querySelector(".timeline"), tlItems = tl ? all(".timeline li") : [], tlLen = 0;
-  function measureTl() {
-    if (!tl || !tlItems.length) return;
-    tlLen = tlItems[tlItems.length - 1].offsetTop - tlItems[0].offsetTop;
-    tl.style.setProperty("--len", tlLen + "px");
-  }
-  measureTl(); addEventListener("resize", measureTl); addEventListener("load", measureTl);
-  function threadTick(vh) {
-    if (!tl || !tlLen) return;
-    var r = tl.getBoundingClientRect(), start = r.top + tlItems[0].offsetTop + 22;
-    var p = reduce ? 1 : clamp((vh * 0.62 - start) / tlLen, 0, 1);
-    tl.style.setProperty("--p", p.toFixed(4));
-    var reach = p * tlLen + 1;
-    tlItems.forEach(function (li) { li.classList.toggle("on", li.offsetTop - tlItems[0].offsetTop <= reach && p > 0); });
-  }
+  var reveals = all(".fade, .ph, .sprig, .bloom");
   var floats = all("[data-float]").map(function (el) { return { el: el, k: parseFloat(el.getAttribute("data-float")), base: getComputedStyle(el).transform, y: 0 }; });
   var pars = all("[data-par]").map(function (el) { return { el: el, img: el.querySelector("img"), k: parseFloat(el.getAttribute("data-par")), y: 0 }; });
 
@@ -218,7 +200,6 @@
         return true;
       });
     }
-    threadTick(vh);
     if (reduce) return;
 
     // Hero: Video bleibt leicht zurück, Schrift löst sich nach oben auf
