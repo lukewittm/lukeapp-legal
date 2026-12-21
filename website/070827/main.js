@@ -42,14 +42,13 @@
       "civil.h": "Am Rande",
       "civil.p": "Standesamtlich heiraten wir schon am 17. Juli 2027 im Welserschloss Neunhof. Wer mag, kann danach bei Familie Wittmann im Garten mit uns anstoßen. Das ist ganz ohne Verpflichtung, wir freuen uns einfach über jeden, der vorbeischaut.",
       "ppl.h": "Eure Ansprechpartner", "ppl.p": "Ob Fragen, Spiele, Reden oder Überraschungen: Meldet euch gern bei unseren Trauzeugen.",
-      "ppl.ph": "Foto folgt", "ppl.wa": "Nachricht schreiben", "ppl.contact": "Kontakt folgt", "ppl.c.name": "Name folgt", "ppl.l.name": "Name folgt",
+      "ppl.wa": "Nachricht schreiben", 
       "ppl.c.role": "Trauzeugin von Celine", "ppl.l.role": "Trauzeugen von Lukas",
       "know.1": "Im Wintergarten und im Speisezimmer des Neuen Schlosses, mit Terrasse und Schlosspark.",
       "know.2": "Bitte nur auf den gekennzeichneten Parkplätzen, nicht im Innenhof und nicht auf den Wiesen.",
       "know.3": "Kein Konfetti, kein Reis, keine Wunderkerzen und keine echten Kerzen. Geraucht wird draußen.",
-      "know.4": "Drinnen gilt Rauchverbot. Geraucht wird draußen.",
       "know.5": "Wird es draußen ruhiger, gefeiert wird drinnen weiter.",
-      "end.big": "Wir freuen uns auf euch"
+      "end.big": "Wir freuen uns\nauf euch"
     },
     en: {
       "gate.label": "Please enter your code", "gate.err": "That code does not match.",
@@ -80,14 +79,13 @@
       "civil.h": "A little note",
       "civil.p": "We will already have our civil wedding on 17 July 2027 at Welserschloss Neunhof. Anyone who likes can join us afterwards for a toast in the Wittmann family garden. There is no obligation at all, we are simply happy about everyone who drops by.",
       "ppl.h": "Your contacts", "ppl.p": "Questions, games, speeches or surprises: please get in touch with our maid of honour and best men.",
-      "ppl.ph": "Photo to follow", "ppl.wa": "Send a message", "ppl.contact": "Contact to follow", "ppl.c.name": "Name to follow", "ppl.l.name": "Name to follow",
+      "ppl.wa": "Send a message", 
       "ppl.c.role": "Celine's maid of honour", "ppl.l.role": "Lukas's best men",
       "know.1": "In the conservatory and dining room of the New Castle, with the terrace and castle park.",
       "know.2": "Only in the marked spaces, please, not in the courtyard and not on the lawns.",
       "know.3": "No confetti, rice, sparklers or real candles. Smoking is outdoors only.",
-      "know.4": "No smoking inside. Smoking is fine outdoors.",
       "know.5": "Things get quieter outside, and the party continues indoors.",
-      "end.big": "We can't wait to see you"
+      "end.big": "We can't wait\nto see you"
     }
   };
   var lang = "de";
@@ -140,6 +138,7 @@
     site.classList.add("visible");
     playVideo();
     showNumbers();
+    setTimeout(measureTl, 50);
     requestAnimationFrame(function () { requestAnimationFrame(function () { site.classList.add("go"); }); });
   }
   /* Nummern erst nach dem Code zeigen, als WhatsApp-Link */
@@ -160,7 +159,7 @@
     input.blur(); gate.classList.add("done");
     playVideo();
     setTimeout(function () { enter(); gate.classList.add("leaving"); }, 500);
-    setTimeout(function () { gate.remove(); }, 2300);
+    setTimeout(function () { gate.remove(); }, 3000);
   }
   var wasOpen = false;
   try { wasOpen = sessionStorage.getItem("lc-open") === "1"; } catch (e) {}
@@ -185,7 +184,24 @@
 
   /* ---------------------------------------------------------- Scrollen */
   var nav = $("nav"), hero = $("top"), heroMedia = $("heroMedia"), heroCopy = document.querySelector(".hero-copy");
-  var reveals = all(".fade, .ph, .sprig, .bloom");
+  var reveals = all(".fade, .ph, .sprig, .bloom, .write");
+
+  /* Faden durch den Ablauf */
+  var tl = document.querySelector(".timeline"), tlItems = tl ? all(".timeline li") : [], tlLen = 0;
+  function measureTl() {
+    if (!tl || !tlItems.length) return;
+    tlLen = tlItems[tlItems.length - 1].offsetTop - tlItems[0].offsetTop;
+    tl.style.setProperty("--len", tlLen + "px");
+  }
+  measureTl(); addEventListener("resize", measureTl); addEventListener("load", measureTl);
+  function threadTick(vh) {
+    if (!tl || !tlLen) return;
+    var r = tl.getBoundingClientRect(), start = r.top + tlItems[0].offsetTop + 22;
+    var p = reduce ? 1 : clamp((vh * 0.62 - start) / tlLen, 0, 1);
+    tl.style.setProperty("--p", p.toFixed(4));
+    var reach = p * tlLen + 1;
+    tlItems.forEach(function (li) { li.classList.toggle("on", li.offsetTop - tlItems[0].offsetTop <= reach && p > 0); });
+  }
   var floats = all("[data-float]").map(function (el) { return { el: el, k: parseFloat(el.getAttribute("data-float")), base: getComputedStyle(el).transform, y: 0 }; });
   var pars = all("[data-par]").map(function (el) { return { el: el, img: el.querySelector("img"), k: parseFloat(el.getAttribute("data-par")), y: 0 }; });
 
@@ -202,6 +218,7 @@
         return true;
       });
     }
+    threadTick(vh);
     if (reduce) return;
 
     // Hero: Video bleibt leicht zurück, Schrift löst sich nach oben auf
