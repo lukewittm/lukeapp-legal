@@ -145,6 +145,7 @@ h3 { margin: 56px 0 10px; font-weight: 400; font-style: italic; font-size: 22px;
 /* ---------------------------------------------------------- Galerie */
 .gallery { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding: 0 var(--pad) 14vh; }
 .g1 { grid-column: 1 / 8; aspect-ratio: 3 / 2; }
+.g1 img { object-position: 50% 25%; }
 .ph figcaption { position: absolute; left: 0; bottom: -34px; font-style: italic; font-size: 16px; color: var(--faint); }
 .gallery .ph { overflow: visible; }
 .gallery .ph img { clip-path: inset(0); }
@@ -195,7 +196,7 @@ address { font-style: normal; font-size: 22px; line-height: 1.55; margin: 0 0 24
 /* ---------------------------------------------------------- Der Tag */
 .day { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; padding: 0 var(--pad) 14vh; align-items: center; }
 .day-img { grid-column: 1 / 8; aspect-ratio: 3 / 2; }
-.day-img img { object-position: 50% 60%; }
+.day-img img { object-position: 50% 50%; }
 .day-text { grid-column: 9 / 13; }
 .day h2 { margin-bottom: 26px; }
 .timeline { list-style: none; margin: 0 0 18px; padding: 0; }
