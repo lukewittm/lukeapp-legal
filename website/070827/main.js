@@ -27,6 +27,12 @@
       "park.p1": "Kleiner Parkplatz an der Nürnberger Straße, direkt am Schloss.", "park.p2": "Großer Parkplatz beim Museum Alte Mine, ein paar Minuten zu Fuß.",
       "stay.h": "Übernachten", "stay.p": "Etwa 1,3 Kilometer vom Schloss, zu Fuß oder mit dem Taxi. Wir stimmen gerade die Zimmer mit dem Hotel ab und brauchen dafür eure Nächte.",
       "stay.addr": "Adresse", "stay.tel": "Telefon", "stay.rooms": "Zimmerbedarf melden", "stay.site": "Zur Hotelseite",
+      "know.h": "Gut zu wissen",
+      "know.1": "Wir feiern im Wintergarten und im Speisezimmer des Neuen Schlosses, mit Terrasse und Schlosspark. Bei schönem Wetter sind wir viel draußen.",
+      "know.2": "Bitte parkt nur auf den gekennzeichneten Parkplätzen, nicht im Innenhof und nicht auf den Wiesen.",
+      "know.3": "Konfetti, Reis, Wunderkerzen und echte Kerzen sind im Schloss nicht erlaubt.",
+      "know.4": "Drinnen gilt Rauchverbot. Geraucht wird draußen.",
+      "know.5": "Ab 22 Uhr wird es draußen ruhiger, gefeiert wird drinnen weiter.",
       "end.big": "Wir freuen uns auf euch", "end.p": "Ablauf, Dresscode und alles Weitere folgen hier."
     },
     en: {
@@ -43,6 +49,12 @@
       "park.p1": "Small car park on Nürnberger Straße, right by the castle.", "park.p2": "Large car park by the Alte Mine museum, a few minutes on foot.",
       "stay.h": "Where to stay", "stay.p": "About 1.3 kilometres from the castle, on foot or by taxi. We are arranging rooms with the hotel and need to know your nights.",
       "stay.addr": "Address", "stay.tel": "Phone", "stay.rooms": "Tell us your room needs", "stay.site": "Hotel website",
+      "know.h": "Good to know",
+      "know.1": "We celebrate in the conservatory and dining room of the New Castle, with the terrace and castle park. If the weather is nice, we will spend a lot of time outside.",
+      "know.2": "Please park only in the marked spaces, not in the courtyard and not on the lawns.",
+      "know.3": "Confetti, rice, sparklers and real candles are not allowed at the castle.",
+      "know.4": "No smoking inside. Smoking is fine outdoors.",
+      "know.5": "From 10 pm things get quieter outside, and the party continues indoors.",
       "end.big": "We can't wait to see you", "end.p": "The schedule, dress code and everything else will follow here."
     }
   };
