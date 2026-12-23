@@ -15,7 +15,7 @@
   var T = {
     de: {
       "gate.label": "Bitte gebt euren Code ein", "gate.err": "Dieser Code passt leider nicht.",
-      "nav.film": "Save the Date", "nav.place": "Ort", "nav.stay": "Hotel", "nav.day": "Der Tag",
+      "nav.film": "Save the Date", "nav.place": "Ort", "nav.stay": "Hotel", "nav.day": "Der Tag", "nav.reply": "Rückmelden", "map.castle": "Schloss", "map.park": "Schlosspark",
       "day.h": "Der Tag", "day.0": "Ankommen", "day.0p": "Wir treffen uns am Schloss.", "day.1": "Trauung im Schlossgarten", "day.1p": "Wir sagen JA.",
       "day.2": "Sektempfang", "day.2p": "Anstoßen und Zeit füreinander.",
       "day.3": "Hochzeitstorte und Kaffee", "day.3p": "Mit Kuchenbuffet.",
@@ -30,7 +30,7 @@
             "film.h": "Unser Save the Date", "film.aria": "Unseren Save-the-Date-Film abspielen",
       "ring": "Save the Date \u2726 Film ansehen \u2726 Save the Date \u2726 Film ansehen \u2726",
       "place.h": "Der Ort", "place.p": "Das Neue Schloss wurde Anfang des 20. Jahrhunderts als Zuhause für ein frisch verheiratetes Paar gebaut. Für uns gibt es keinen schöneren Ort, um diese Geschichte fortzusetzen.",
-      "map.open": "Parkplätze auf der Karte", "map.close": "Schließen", "map.hint": "Tippt auf P1 oder P2, um Google Maps zu öffnen. Skizze, nicht maßstabsgetreu.",
+      "map.open": "Parkplätze auf der Karte", "map.close": "Schließen", "map.hint": "Vereinfachte Skizze. Die gestrichelten Linien zeigen grob den Weg zu Fuß.",
       "place.map": "Route planen", "park.h": "Parken",
       "park.p1": "Kleiner Parkplatz an der Nürnberger Straße, direkt am Schloss.", "park.p2": "Großer Parkplatz beim Museum Alte Mine, ebenfalls direkt am Schloss.",
       "stay.h": "Übernachten", "stay.p": "Etwa 1,3 Kilometer vom Schloss, zu Fuß oder mit dem Taxi. Wir stimmen gerade die Zimmer mit dem Hotel ab und brauchen dafür eure Informationen.",
@@ -54,7 +54,7 @@
     },
     en: {
       "gate.label": "Please enter your code", "gate.err": "That code does not match.",
-      "nav.film": "Save the Date", "nav.place": "Venue", "nav.stay": "Hotel", "nav.day": "The day",
+      "nav.film": "Save the Date", "nav.place": "Venue", "nav.stay": "Hotel", "nav.day": "The day", "nav.reply": "RSVP", "map.castle": "Castle", "map.park": "Castle park",
       "day.h": "The day", "day.0": "Arrival", "day.0p": "We meet at the castle.", "day.1": "Ceremony in the castle garden", "day.1p": "We say YES.",
       "day.2": "Champagne reception", "day.2p": "Toasts and time together.",
       "day.3": "Wedding cake and coffee", "day.3p": "With a cake buffet.",
@@ -69,7 +69,7 @@
             "film.h": "Our save the date", "film.aria": "Play our save the date film",
       "ring": "Save the Date \u2726 Watch the film \u2726 Save the Date \u2726 Watch the film \u2726",
       "place.h": "The venue", "place.p": "The New Castle was built in the early 20th century as a home for a newly married couple. We cannot think of a better place to carry on that story.",
-      "map.open": "Show parking map", "map.close": "Close", "map.hint": "Tap P1 or P2 to open Google Maps. Sketch, not to scale.",
+      "map.open": "Show parking map", "map.close": "Close", "map.hint": "Simplified sketch. The dotted lines show roughly the way on foot.",
       "place.map": "Get directions", "park.h": "Parking",
       "park.p1": "Small car park on Nürnberger Straße, right by the castle.", "park.p2": "Large car park by the Alte Mine museum, also right by the castle.",
       "stay.h": "Where to stay", "stay.p": "About 1.3 kilometres from the castle, on foot or by taxi. We are arranging rooms with the hotel and need your details.",
@@ -93,6 +93,7 @@
     }
   };
   var lang = "de";
+  try { if (localStorage.getItem("lc-lang") === "en") lang = "en"; } catch (e) {}
   function applyLang() {
     var d = T[lang];
     document.documentElement.lang = lang;
@@ -102,7 +103,7 @@
     $("ringText").textContent = d.ring;
     if ($("gateMsg") && $("gateMsg").textContent) $("gateMsg").textContent = d["gate.err"];
   }
-  all("[data-lang-toggle]").forEach(function (b) { b.addEventListener("click", function () { lang = lang === "de" ? "en" : "de"; applyLang(); lastKey = ""; tick(); }); });
+  all("[data-lang-toggle]").forEach(function (b) { b.addEventListener("click", function () { lang = lang === "de" ? "en" : "de"; try { localStorage.setItem("lc-lang", lang); } catch (e) {} applyLang(); lastKey = ""; tick(); }); });
 
   /* ---------------------------------------------------------- Video */
   var video = $("heroVideo");
@@ -244,7 +245,7 @@
 
   /* ---------------------------------------------------------- Parkkarte */
   var mapDlg = $("mapDlg");
-  $("mapBtn").addEventListener("click", function () { mapDlg.showModal(); });
+  $("mapBtn").addEventListener("click", function () { mapDlg.showModal(); mapDlg.focus(); });
   $("mapClose").addEventListener("click", function () { mapDlg.close(); });
   mapDlg.addEventListener("click", function (e) { if (e.target === mapDlg) mapDlg.close(); });
 

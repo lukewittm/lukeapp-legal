@@ -10,7 +10,7 @@
   @font-face { font-family: "Cormorant Garamond"; font-weight: 400; font-display: swap; src: url("../fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); }
   @font-face { font-family: "Cormorant Garamond"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); }
   @font-face { font-family: "Parisienne"; font-weight: 400; font-display: block; src: url("../fonts/parisienne-latin-400-normal.woff2") format("woff2"); }
-  :root { --paper: #fbfaf7; --ink: #2b2723; --soft: #6f675f; --faint: #a39a90; --rose: #b0898a; --hair: rgba(43,39,35,.16); }
+  :root { --paper: #fbfaf7; --ink: #2b2723; --soft: #6f675f; --faint: #756d65; --rose: #b0898a; --hair: rgba(43,39,35,.16); }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Cormorant Garamond", Georgia, serif; font-size: 20px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
@@ -40,6 +40,10 @@
   .option small { display: block; color: var(--faint); font-style: italic; font-size: 17px; }
   .option:has(input:checked) strong { color: var(--rose); }
   .hidden { display: none; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 36px; }
+  .top .back { margin: 0; }
+  .top button { margin: 0; border: 0; padding: 6px 2px; font-size: 16px; letter-spacing: .08em; }
+  .top button:hover { background: none; color: var(--rose); }
   .hp { position: absolute; left: -9999px; }
   button { display: block; margin: 40px auto 0; font: inherit; font-size: 20px; color: var(--ink); background: none; border: 1px solid var(--ink); padding: 12px 34px 13px; cursor: pointer; transition: background .5s, color .5s; }
   button:hover { background: var(--ink); color: var(--paper); }
@@ -56,35 +60,36 @@
 <body>
 <main>
   <header>
-    <a class="back" href="../">Zurück zur Hochzeitsseite</a>
+    <div class="top"><a class="back" href="../" data-t="back">Zurück zur Hochzeitsseite</a><button type="button" id="langBtn">EN</button></div>
     <p class="names">Lukas &amp; Celine</p>
-    <p class="kicker">Zimmer und Essen</p>
+    <p class="kicker" data-t="kicker">Zimmer und Essen</p>
     <hr class="rule">
-    <p class="intro">Damit wir die Zimmer im Hotel und das Essen planen können, brauchen wir von euch noch eine kurze Rückmeldung. Auch wenn ihr kein Zimmer braucht, sagt uns gern, was ihr nicht essen könnt.</p>
+    <p class="intro" data-t="intro">Damit wir die Zimmer im Hotel und das Essen planen können, brauchen wir von euch noch eine kurze Rückmeldung. Auch wenn ihr kein Zimmer braucht, sagt uns gern, was ihr nicht essen könnt.</p>
     <p class="deadline" id="deadline" hidden></p>
   </header>
 
   <div id="done" class="done" hidden>
-    <p class="names">Danke!</p>
-    <p>Wir haben eure Angaben erhalten und melden uns, sobald die Zimmer feststehen.</p>
+    <p class="names" data-t="thanks">Danke!</p>
+    <p data-t="donep">Wir haben eure Angaben erhalten und melden uns, sobald die Zimmer feststehen.</p>
   </div>
 
   <form id="form" novalidate>
     <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="_subject" value="Zimmer und Essen Hochzeit">
+    <input type="hidden" name="sprache" id="sprache" value="de">
 
     <fieldset>
-      <legend>Wer seid ihr?</legend>
-      <label class="field"><span>Name (bei mehreren Personen bitte alle Namen)</span>
+      <legend data-t="who">Wer seid ihr?</legend>
+      <label class="field"><span data-t="name">Name (bei mehreren Personen bitte alle Namen)</span>
         <input type="text" name="name" required autocomplete="name"></label>
-      <label class="field"><span>E-Mail oder Telefon für Rückfragen (optional)</span>
+      <label class="field"><span data-t="contact">E-Mail oder Telefon für Rückfragen (optional)</span>
         <input type="text" name="kontakt" autocomplete="email"></label>
       <div class="row two">
-        <label class="field"><span>Erwachsene</span>
+        <label class="field"><span data-t="adults">Erwachsene</span>
           <select name="erwachsene">
             <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
           </select></label>
-        <label class="field"><span>Kinder</span>
+        <label class="field"><span data-t="kids">Kinder</span>
           <select name="kinder">
             <option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
           </select></label>
@@ -92,51 +97,71 @@
     </fieldset>
 
     <fieldset>
-      <legend>Essen und Wünsche</legend>
-      <label class="field"><span>Vegetarisch, vegan, Allergien oder Unverträglichkeiten? Bitte mit Namen, wenn es nur eine Person betrifft.</span>
+      <legend data-t="foodh">Essen und Wünsche</legend>
+      <label class="field"><span data-t="food">Vegetarisch, vegan, Allergien oder Unverträglichkeiten? Bitte mit Namen, wenn es nur eine Person betrifft.</span>
         <textarea name="essen" placeholder="Zum Beispiel: Anna isst vegetarisch, Tom verträgt keine Nüsse"></textarea></label>
-      <label class="field"><span>Sonstige Anmerkungen, zum Beispiel Barrierefreiheit oder Wünsche</span>
+      <label class="field"><span data-t="notes">Sonstige Anmerkungen, zum Beispiel Barrierefreiheit oder Wünsche</span>
         <textarea name="anmerkung"></textarea></label>
     </fieldset>
 
     <fieldset>
-      <legend>Welche Nächte?</legend>
+      <legend data-t="nights">Welche Nächte?</legend>
       <label class="option"><input type="radio" name="naechte" value="Freitag bis Sonntag (2 Nächte)" required>
-        <span><strong>Freitag bis Sonntag</strong><small>zwei Nächte, Anreise am 6. August</small></span></label>
+        <span><strong data-t="n2">Freitag bis Sonntag</strong><small data-t="n2s">zwei Nächte, Anreise am 6. August</small></span></label>
       <label class="option"><input type="radio" name="naechte" value="Samstag bis Sonntag (1 Nacht)">
-        <span><strong>Samstag bis Sonntag</strong><small>eine Nacht, Anreise am 7. August</small></span></label>
+        <span><strong data-t="n1">Samstag bis Sonntag</strong><small data-t="n1s">eine Nacht, Anreise am 7. August</small></span></label>
       <label class="option"><input type="radio" name="naechte" value="Keine Übernachtung">
-        <span><strong>Wir brauchen kein Zimmer</strong><small>wir sorgen selbst für die Übernachtung</small></span></label>
+        <span><strong data-t="n0">Wir brauchen kein Zimmer</strong><small data-t="n0s">wir sorgen selbst für die Übernachtung</small></span></label>
     </fieldset>
 
     <fieldset id="rooms">
-      <legend>Welche Zimmer?</legend>
+      <legend data-t="roomsh">Welche Zimmer?</legend>
       <div class="row">
-        <label class="field"><span>Einzelzimmer</span>
+        <label class="field"><span data-t="single">Einzelzimmer</span>
           <select name="einzelzimmer"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></label>
-        <label class="field"><span>Doppelzimmer</span>
+        <label class="field"><span data-t="double">Doppelzimmer</span>
           <select name="doppelzimmer"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
-        <label class="field"><span>Kinderbett</span>
+        <label class="field"><span data-t="cot">Kinderbett</span>
           <select name="kinderbett"><option selected>0</option><option>1</option><option>2</option></select></label>
       </div>
     </fieldset>
 
-    <button type="submit" id="send">Absenden</button>
+    <button type="submit" id="send" data-t="send">Absenden</button>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
   </form>
 
-  <footer>Fragen? Schreibt uns einfach direkt.</footer>
+  <footer data-t="foot">Fragen? Schreibt uns einfach direkt.</footer>
 </main>
 
 <script>
-  // Hier vor dem Veröffentlichen eintragen:
+  // Adresse der Google-Tabelle (Apps-Script-Web-App). Solange sie leer ist, läuft alles über Formspree.
+  var SHEET_ENDPOINT = "";
   var FORMSPREE_ENDPOINT = "https://formspree.io/f/meeyegwj";
   var DEADLINE_TEXT = ""; // zum Beispiel "Bitte bis zum 15. Januar zurückmelden."
 
+  var T = {"de": {"back": "Zurück zur Hochzeitsseite", "kicker": "Zimmer und Essen", "intro": "Damit wir die Zimmer im Hotel und das Essen planen können, brauchen wir von euch noch eine kurze Rückmeldung. Auch wenn ihr kein Zimmer braucht, sagt uns gern, was ihr nicht essen könnt.", "donep": "Wir haben eure Angaben erhalten und melden uns, sobald die Zimmer feststehen.", "thanks": "Danke!", "who": "Wer seid ihr?", "name": "Name (bei mehreren Personen bitte alle Namen)", "contact": "E-Mail oder Telefon für Rückfragen (optional)", "adults": "Erwachsene", "kids": "Kinder", "foodh": "Essen und Wünsche", "food": "Vegetarisch, vegan, Allergien oder Unverträglichkeiten? Bitte mit Namen, wenn es nur eine Person betrifft.", "notes": "Sonstige Anmerkungen, zum Beispiel Barrierefreiheit oder Wünsche", "nights": "Welche Nächte?", "n2": "Freitag bis Sonntag", "n2s": "zwei Nächte, Anreise am 6. August", "n1": "Samstag bis Sonntag", "n1s": "eine Nacht, Anreise am 7. August", "n0": "Wir brauchen kein Zimmer", "n0s": "wir sorgen selbst für die Übernachtung", "roomsh": "Welche Zimmer?", "single": "Einzelzimmer", "double": "Doppelzimmer", "cot": "Kinderbett", "send": "Absenden", "foot": "Fragen? Schreibt uns einfach direkt.", "ph": "Zum Beispiel: Anna isst vegetarisch, Tom verträgt keine Nüsse", "eName": "Bitte trag deinen Namen ein.", "eNights": "Bitte wähle aus, welche Nächte ihr braucht.", "sending": "Wird gesendet", "eSend": "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.", "title": "Zimmer und Essen, Lukas & Celine"}, "en": {"back": "Back to the wedding page", "kicker": "Rooms and food", "intro": "So that we can plan the hotel rooms and the food, we need a quick reply from you. Even if you do not need a room, please tell us what you cannot eat.", "donep": "We have received your details and will be in touch once the rooms are confirmed.", "thanks": "Thank you!", "who": "Who are you?", "name": "Name (if there are several of you, all names please)", "contact": "Email or phone in case we have questions (optional)", "adults": "Adults", "kids": "Children", "foodh": "Food and requests", "food": "Vegetarian, vegan, allergies or intolerances? Please add the name if it only concerns one person.", "notes": "Anything else, for example accessibility or wishes", "nights": "Which nights?", "n2": "Friday to Sunday", "n2s": "two nights, arriving 6 August", "n1": "Saturday to Sunday", "n1s": "one night, arriving 7 August", "n0": "We do not need a room", "n0s": "we will arrange our own stay", "roomsh": "Which rooms?", "single": "Single room", "double": "Double room", "cot": "Cot", "send": "Send", "foot": "Questions? Just message us directly.", "ph": "For example: Anna is vegetarian, Tom cannot eat nuts", "eName": "Please enter your name.", "eNights": "Please choose which nights you need.", "sending": "Sending", "eSend": "Sorry, that did not work. Please try again in a moment.", "title": "Rooms and food, Lukas & Celine"}};
+  var lang = "de";
+  try { if (localStorage.getItem("lc-lang") === "en") lang = "en"; } catch (e) {}
   var form = document.getElementById("form");
   var msg = document.getElementById("msg");
   var send = document.getElementById("send");
   var rooms = document.getElementById("rooms");
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.title = T[lang].title;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (n) { n.textContent = T[lang][n.getAttribute("data-t")]; });
+    form.elements["essen"].placeholder = T[lang].ph;
+    document.getElementById("sprache").value = lang;
+    document.getElementById("langBtn").textContent = lang === "de" ? "EN" : "DE";
+    msg.textContent = "";
+  }
+  document.getElementById("langBtn").addEventListener("click", function () {
+    lang = lang === "de" ? "en" : "de";
+    try { localStorage.setItem("lc-lang", lang); } catch (e) {}
+    applyLang();
+  });
+  applyLang();
 
   if (DEADLINE_TEXT) {
     var d = document.getElementById("deadline");
@@ -156,13 +181,13 @@
 
     if (!form.elements["name"].value.trim()) {
       msg.className = "msg err";
-      msg.textContent = "Bitte trag deinen Namen ein.";
+      msg.textContent = T[lang].eName;
       form.elements["name"].focus();
       return;
     }
     if (!form.elements["naechte"].value) {
       msg.className = "msg err";
-      msg.textContent = "Bitte wähle aus, welche Nächte ihr braucht.";
+      msg.textContent = T[lang].eNights;
       return;
     }
     if (FORMSPREE_ENDPOINT.indexOf("DEINE_FORM_ID") !== -1) {
@@ -172,22 +197,28 @@
     }
 
     send.disabled = true;
-    send.textContent = "Wird gesendet";
+    send.textContent = T[lang].sending;
 
-    fetch(FORMSPREE_ENDPOINT, {
-      method: "POST",
-      headers: { "Accept": "application/json" },
-      body: new FormData(form)
-    }).then(function (r) {
+    var request;
+    if (SHEET_ENDPOINT) {
+      if (form.elements["_gotcha"].value) return;
+      request = fetch(SHEET_ENDPOINT, { method: "POST", body: new URLSearchParams(new FormData(form)) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (!d.ok) throw new Error("sheet"); return { ok: true }; });
+    } else {
+      request = fetch(FORMSPREE_ENDPOINT, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) });
+    }
+
+    request.then(function (r) {
       if (!r.ok) throw new Error("http " + r.status);
       form.hidden = true;
       document.getElementById("done").hidden = false;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }).catch(function () {
       send.disabled = false;
-      send.textContent = "Absenden";
+      send.textContent = T[lang].send;
       msg.className = "msg err";
-      msg.textContent = "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.";
+      msg.textContent = T[lang].eSend;
     });
   });
 </script>
