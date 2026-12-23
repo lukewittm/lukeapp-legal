@@ -90,7 +90,7 @@
     <fieldset>
       <legend data-t="foodh">Essen und Wünsche</legend>
       <label class="field"><span data-t="food">Vegetarisch, vegan, Allergien oder Unverträglichkeiten? Bitte mit Namen, wenn es nur eine Person betrifft.</span>
-        <textarea name="essen" placeholder="Zum Beispiel: Anna isst vegetarisch, Tom verträgt keine Nüsse"></textarea></label>
+        <textarea name="essen"></textarea></label>
       <label class="field"><span data-t="notes">Sonstige Anmerkungen oder Wünsche</span>
         <textarea name="anmerkung"></textarea></label>
     </fieldset>
@@ -116,7 +116,6 @@
     document.documentElement.lang = lang;
     document.title = T[lang].title;
     Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (n) { n.textContent = T[lang][n.getAttribute("data-t")]; });
-    if (form.elements["essen"]) form.elements["essen"].placeholder = T[lang].ph;
     document.getElementById("sprache").value = lang;
     document.getElementById("langBtn").textContent = lang === "de" ? "EN" : "DE";
     msg.textContent = "";

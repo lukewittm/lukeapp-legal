@@ -356,3 +356,11 @@ address { font-style: normal; font-size: 22px; line-height: 1.55; margin: 0 0 24
 @media (max-width: 400px) { .nav { padding-left: 16px; padding-right: 16px; } .nav a.logo { font-size: 19px; margin-right: 8px; } .links { gap: 10px; font-size: 15px; } .links .lang { font-size: 13px; } }
 @media (max-width: 480px) { .map-legend li { font-size: 16px; padding: 8px 0; } .map-legend .link { padding: 0; } }
 @media (max-height: 760px) { .map svg { max-height: 44vh; } .map-title { font-size: 30px; } }
+
+/* Feinschliff */
+.cells span::after { background: rgba(43, 39, 35, .36); }
+.cells span.cur::after { background: var(--rose); height: 2px; }
+.cells span.full::after { background: var(--ink); }
+.gate-msg { color: #8d5f60; font-size: 17px; }
+.end-script { margin-top: .35em; text-shadow: none; }
+@media (min-width: 821px) { .links a[data-i18n="nav.reply"] { display: none; } }
