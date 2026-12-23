@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Essen und Wünsche, Lukas & Celine</title>
+<style>
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 300; font-display: swap; src: url("../fonts/cormorant-garamond-latin-300-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 400; font-display: swap; src: url("../fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Parisienne"; font-weight: 400; font-display: block; src: url("../fonts/parisienne-latin-400-normal.woff2") format("woff2"); }
+  :root { --paper: #fbfaf7; --ink: #2b2723; --soft: #6f675f; --faint: #756d65; --rose: #b0898a; --hair: rgba(43,39,35,.16); }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Cormorant Garamond", Georgia, serif; font-size: 20px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  main { max-width: 600px; margin: 0 auto; padding: 72px 24px 80px; }
+  header { text-align: center; margin-bottom: 44px; }
+  .back { display: inline-block; margin-bottom: 36px; font-style: italic; font-size: 17px; color: var(--soft); text-decoration: none; }
+  .back:hover { color: var(--ink); }
+  .names { font-family: "Parisienne", cursive; font-size: 52px; line-height: 1.2; margin: 0 0 4px; }
+  .kicker { margin: 0; font-size: 26px; font-weight: 300; }
+  .rule { display: none; }
+  .intro { color: var(--soft); margin: 18px auto 6px; max-width: 30em; }
+  .deadline { color: var(--rose); font-style: italic; margin: 0; }
+  fieldset { border: 0; border-top: 1px solid var(--hair); padding: 28px 0 8px; margin: 0; }
+  legend { font-style: italic; font-size: 22px; color: var(--soft); padding: 0 12px 0 0; }
+  label { display: block; }
+  .field { margin-bottom: 20px; }
+  .field > span { display: block; font-size: 17px; color: var(--soft); margin-bottom: 2px; }
+  input[type="text"], select, textarea { width: 100%; font: inherit; font-size: 20px; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--hair); border-radius: 0; padding: 6px 0 8px; -webkit-appearance: none; appearance: none; }
+  select { background: linear-gradient(45deg, transparent 50%, var(--soft) 50%) right 6px center / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, var(--soft) 50%) right 0 center / 6px 6px no-repeat; padding-right: 20px; }
+  textarea { min-height: 84px; resize: vertical; border: 1px solid var(--hair); padding: 10px 12px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--rose); }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .row.two { grid-template-columns: repeat(2, 1fr); }
+  .option { display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--hair); cursor: pointer; }
+  .option input { accent-color: var(--rose); transform: translateY(2px); }
+  .option strong { font-weight: 400; }
+  .option small { display: block; color: var(--faint); font-style: italic; font-size: 17px; }
+  .option:has(input:checked) strong { color: var(--rose); }
+  .hidden { display: none; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 36px; }
+  .top .back { margin: 0; }
+  .top button { margin: 0; border: 0; padding: 6px 2px; font-size: 16px; letter-spacing: .08em; }
+  .top button:hover { background: none; color: var(--rose); }
+  .hp { position: absolute; left: -9999px; }
+  button { display: block; margin: 40px auto 0; font: inherit; font-size: 20px; color: var(--ink); background: none; border: 1px solid var(--ink); padding: 12px 34px 13px; cursor: pointer; transition: background .5s, color .5s; }
+  button:hover { background: var(--ink); color: var(--paper); }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 1px solid var(--rose); outline-offset: 4px; }
+  .msg { text-align: center; margin-top: 18px; min-height: 1.4em; font-style: italic; }
+  .msg.err { color: var(--rose); }
+  .done { text-align: center; padding: 30px 0; }
+  .done .names { font-size: 44px; }
+  footer { text-align: center; margin-top: 50px; font-style: italic; font-size: 16px; color: var(--faint); }
+  @media (max-width: 480px) { body { font-size: 19px; } .names { font-size: 44px; } .row { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="top"><a class="back" href="../" data-t="back">Zurück zur Hochzeitsseite</a><button type="button" id="langBtn">EN</button></div>
+    <p class="names">Lukas &amp; Celine</p>
+    <p class="kicker" data-t="kicker">Essen und Wünsche</p>
+    <hr class="rule">
+    <p class="intro" data-t="intro">Esst ihr vegetarisch oder vegan, vertragt ihr etwas nicht oder habt ihr einen Wunsch? Dann schreibt es uns, damit wir richtig planen können.</p>
+    <p class="deadline" id="deadline" hidden></p>
+  </header>
+
+  <div id="done" class="done" hidden>
+    <p class="names" data-t="thanks">Danke!</p>
+    <p data-t="donep">Wir haben eure Angaben erhalten.</p>
+    <p><a class="back" href="../zimmer/" data-t="other">Weiter zu den Hotelzimmern</a></p>
+  </div>
+
+  <form id="form" novalidate>
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="art" value="essen">
+    <input type="hidden" name="sprache" id="sprache" value="de">
+
+    <fieldset>
+      <legend data-t="who">Wer seid ihr?</legend>
+      <label class="field"><span data-t="name">Name (bei mehreren Personen bitte alle Namen)</span>
+        <input type="text" name="name" required autocomplete="name"></label>
+      <label class="field"><span data-t="contact">E-Mail oder Telefon für Rückfragen (optional)</span>
+        <input type="text" name="kontakt" autocomplete="email"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend data-t="foodh">Essen und Wünsche</legend>
+      <label class="field"><span data-t="food">Vegetarisch, vegan, Allergien oder Unverträglichkeiten? Bitte mit Namen, wenn es nur eine Person betrifft.</span>
+        <textarea name="essen"></textarea></label>
+      <label class="field"><span data-t="notes">Sonstige Anmerkungen oder Wünsche</span>
+        <textarea name="anmerkung"></textarea></label>
+    </fieldset>
+
+    <button type="submit" id="send" data-t="send">Absenden</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <footer data-t="foot">Fragen? Schreibt uns einfach direkt.</footer>
+</main>
+
+<script>
+  // Web-App der Google-Tabelle (Skript: sheet/antworten.gs)
+  var SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxyxHsqvrXqSxUp8jDzTpHZQe3GlhT_3Pvy9mtXIM7ZxiwMUHT9XM4h9YAVy2n89eTcsg/exec";
+  var T = {"de": {"back": "Zurück zur Hochzeitsseite", "kicker": "Essen und Wünsche", "intro": "Esst ihr vegetarisch oder vegan, vertragt ihr etwas nicht oder habt ihr einen Wunsch? Dann schreibt es uns, damit wir richtig planen können.", "donep": "Wir haben eure Angaben erhalten.", "thanks": "Danke!", "who": "Wer seid ihr?", "name": "Name (bei mehreren Personen bitte alle Namen)", "contact": "E-Mail oder Telefon für Rückfragen (optional)", "adults": "Erwachsene", "kids": "Kinder", "foodh": "Essen und Wünsche", "food": "Vegetarisch, vegan, Allergien oder Unverträglichkeiten? Bitte mit Namen, wenn es nur eine Person betrifft.", "notes": "Sonstige Anmerkungen oder Wünsche", "nights": "Welche Nächte?", "n2": "Freitag bis Sonntag", "n2s": "zwei Nächte, Anreise am 6. August", "n1": "Samstag bis Sonntag", "n1s": "eine Nacht, Anreise am 7. August", "n0": "Wir brauchen kein Zimmer", "n0s": "wir sorgen selbst für die Übernachtung", "roomsh": "Welche Zimmer?", "single": "Einzelzimmer", "double": "Doppelzimmer", "cot": "Kinderbett", "send": "Absenden", "foot": "Fragen? Schreibt uns einfach direkt.", "ph": "Zum Beispiel: Anna isst vegetarisch, Tom verträgt keine Nüsse", "eName": "Bitte trag deinen Namen ein.", "eNights": "Bitte wähle aus, welche Nächte ihr braucht.", "sending": "Wird gesendet", "eSend": "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.", "title": "Essen und Wünsche, Lukas & Celine", "other": "Weiter zu den Hotelzimmern", "eEmpty": "Bitte schreibt kurz, was wir wissen sollen."}, "en": {"back": "Back to the wedding page", "kicker": "Food and requests", "intro": "Are you vegetarian or vegan, is there something you cannot eat, or do you have a wish? Let us know so we can plan properly.", "donep": "We have received your details.", "thanks": "Thank you!", "who": "Who are you?", "name": "Name (if there are several of you, all names please)", "contact": "Email or phone in case we have questions (optional)", "adults": "Adults", "kids": "Children", "foodh": "Food and requests", "food": "Vegetarian, vegan, allergies or intolerances? Please add the name if it only concerns one person.", "notes": "Anything else or wishes", "nights": "Which nights?", "n2": "Friday to Sunday", "n2s": "two nights, arriving 6 August", "n1": "Saturday to Sunday", "n1s": "one night, arriving 7 August", "n0": "We do not need a room", "n0s": "we will arrange our own stay", "roomsh": "Which rooms?", "single": "Single room", "double": "Double room", "cot": "Cot", "send": "Send", "foot": "Questions? Just message us directly.", "ph": "For example: Anna is vegetarian, Tom cannot eat nuts", "eName": "Please enter your name.", "eNights": "Please choose which nights you need.", "sending": "Sending", "eSend": "Sorry, that did not work. Please try again in a moment.", "title": "Food and requests, Lukas & Celine", "other": "Continue to the hotel rooms", "eEmpty": "Please tell us briefly what we should know."}};
+  var lang = "de";
+  try { if (localStorage.getItem("lc-lang") === "en") lang = "en"; } catch (e) {}
+  var form = document.getElementById("form");
+  var msg = document.getElementById("msg");
+  var send = document.getElementById("send");
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.title = T[lang].title;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (n) { n.textContent = T[lang][n.getAttribute("data-t")]; });
+    document.getElementById("sprache").value = lang;
+    document.getElementById("langBtn").textContent = lang === "de" ? "EN" : "DE";
+    msg.textContent = "";
+  }
+  document.getElementById("langBtn").addEventListener("click", function () {
+    lang = lang === "de" ? "en" : "de";
+    try { localStorage.setItem("lc-lang", lang); } catch (e) {}
+    applyLang();
+  });
+  applyLang();
+
+  function fail(key) { msg.className = "msg err"; msg.textContent = T[lang][key]; }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    msg.className = "msg";
+    msg.textContent = "";
+    if (!form.elements["name"].value.trim()) { fail("eName"); form.elements["name"].focus(); return; }
+    if (!form.elements["essen"].value.trim() && !form.elements["anmerkung"].value.trim()) { fail("eEmpty"); return; }
+    if (form.elements["_gotcha"].value) return;
+
+    send.disabled = true;
+    send.textContent = T[lang].sending;
+    fetch(SHEET_ENDPOINT, { method: "POST", body: new URLSearchParams(new FormData(form)) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.ok) throw new Error("sheet");
+        form.hidden = true;
+        document.getElementById("done").hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }).catch(function () {
+        send.disabled = false;
+        send.textContent = T[lang].send;
+        fail("eSend");
+      });
+  });
+</script>
+
+</body>
+</html>

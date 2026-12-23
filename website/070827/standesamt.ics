@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lukas & Celine//Hochzeit//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:standesamt-20270717@lukeapp.de
+DTSTAMP:20261221T190000Z
+DTSTART:20270717T113000Z
+DTEND:20270717T123000Z
+SUMMARY:Standesamt Lukas & Celine
+LOCATION:Welserschloss Neunhof\, Lauf an der Pegnitz
+DESCRIPTION:Standesamtliche Trauung. Danach Anstoßen im Garten bei Familie Wittmann\, ganz ohne Verpflichtung. Alle Infos: https://lukeapp.de/website/070827/
+URL:https://lukeapp.de/website/070827/
+END:VEVENT
+END:VCALENDAR
