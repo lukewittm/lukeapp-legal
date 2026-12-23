@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Zimmer und Essen, Lukas &amp; Celine</title>
+<title>Zimmer, Lukas & Celine</title>
 <style>
   @font-face { font-family: "Cormorant Garamond"; font-weight: 300; font-display: swap; src: url("../fonts/cormorant-garamond-latin-300-normal.woff2") format("woff2"); }
   @font-face { font-family: "Cormorant Garamond"; font-weight: 400; font-display: swap; src: url("../fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); }
@@ -62,20 +62,21 @@
   <header>
     <div class="top"><a class="back" href="../" data-t="back">Zurück zur Hochzeitsseite</a><button type="button" id="langBtn">EN</button></div>
     <p class="names">Lukas &amp; Celine</p>
-    <p class="kicker" data-t="kicker">Zimmer und Essen</p>
+    <p class="kicker" data-t="kicker">Zimmer im Hotel</p>
     <hr class="rule">
-    <p class="intro" data-t="intro">Damit wir die Zimmer im Hotel und das Essen planen können, brauchen wir von euch noch eine kurze Rückmeldung. Auch wenn ihr kein Zimmer braucht, sagt uns gern, was ihr nicht essen könnt.</p>
+    <p class="intro" data-t="intro">Damit wir die Zimmer im Hotel planen können, brauchen wir von euch eine kurze Rückmeldung. Auch wenn ihr kein Zimmer braucht, sagt uns bitte Bescheid.</p>
     <p class="deadline" id="deadline" hidden></p>
   </header>
 
   <div id="done" class="done" hidden>
     <p class="names" data-t="thanks">Danke!</p>
     <p data-t="donep">Wir haben eure Angaben erhalten und melden uns, sobald die Zimmer feststehen.</p>
+    <p><a class="back" href="../essen/" data-t="other">Weiter zu Essen und Wünsche</a></p>
   </div>
 
   <form id="form" novalidate>
     <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <input type="hidden" name="_subject" value="Zimmer und Essen Hochzeit">
+    <input type="hidden" name="art" value="hotel">
     <input type="hidden" name="sprache" id="sprache" value="de">
 
     <fieldset>
@@ -94,14 +95,6 @@
             <option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
           </select></label>
       </div>
-    </fieldset>
-
-    <fieldset>
-      <legend data-t="foodh">Essen und Wünsche</legend>
-      <label class="field"><span data-t="food">Vegetarisch, vegan, Allergien oder Unverträglichkeiten? Bitte mit Namen, wenn es nur eine Person betrifft.</span>
-        <textarea name="essen" placeholder="Zum Beispiel: Anna isst vegetarisch, Tom verträgt keine Nüsse"></textarea></label>
-      <label class="field"><span data-t="notes">Sonstige Anmerkungen, zum Beispiel Barrierefreiheit oder Wünsche</span>
-        <textarea name="anmerkung"></textarea></label>
     </fieldset>
 
     <fieldset>
@@ -126,6 +119,12 @@
       </div>
     </fieldset>
 
+    <fieldset>
+      <legend data-t="notesh">Noch etwas?</legend>
+      <label class="field"><span data-t="notes">Anmerkungen zum Zimmer, zum Beispiel Barrierefreiheit</span>
+        <textarea name="anmerkung"></textarea></label>
+    </fieldset>
+
     <button type="submit" id="send" data-t="send">Absenden</button>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
   </form>
@@ -134,24 +133,20 @@
 </main>
 
 <script>
-  // Adresse der Google-Tabelle (Apps-Script-Web-App). Solange sie leer ist, läuft alles über Formspree.
+  // Web-App der Google-Tabelle (Skript: sheet/antworten.gs)
   var SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxyxHsqvrXqSxUp8jDzTpHZQe3GlhT_3Pvy9mtXIM7ZxiwMUHT9XM4h9YAVy2n89eTcsg/exec";
-  var FORMSPREE_ENDPOINT = "https://formspree.io/f/meeyegwj";
-  var DEADLINE_TEXT = ""; // zum Beispiel "Bitte bis zum 15. Januar zurückmelden."
-
-  var T = {"de": {"back": "Zurück zur Hochzeitsseite", "kicker": "Zimmer und Essen", "intro": "Damit wir die Zimmer im Hotel und das Essen planen können, brauchen wir von euch noch eine kurze Rückmeldung. Auch wenn ihr kein Zimmer braucht, sagt uns gern, was ihr nicht essen könnt.", "donep": "Wir haben eure Angaben erhalten und melden uns, sobald die Zimmer feststehen.", "thanks": "Danke!", "who": "Wer seid ihr?", "name": "Name (bei mehreren Personen bitte alle Namen)", "contact": "E-Mail oder Telefon für Rückfragen (optional)", "adults": "Erwachsene", "kids": "Kinder", "foodh": "Essen und Wünsche", "food": "Vegetarisch, vegan, Allergien oder Unverträglichkeiten? Bitte mit Namen, wenn es nur eine Person betrifft.", "notes": "Sonstige Anmerkungen, zum Beispiel Barrierefreiheit oder Wünsche", "nights": "Welche Nächte?", "n2": "Freitag bis Sonntag", "n2s": "zwei Nächte, Anreise am 6. August", "n1": "Samstag bis Sonntag", "n1s": "eine Nacht, Anreise am 7. August", "n0": "Wir brauchen kein Zimmer", "n0s": "wir sorgen selbst für die Übernachtung", "roomsh": "Welche Zimmer?", "single": "Einzelzimmer", "double": "Doppelzimmer", "cot": "Kinderbett", "send": "Absenden", "foot": "Fragen? Schreibt uns einfach direkt.", "ph": "Zum Beispiel: Anna isst vegetarisch, Tom verträgt keine Nüsse", "eName": "Bitte trag deinen Namen ein.", "eNights": "Bitte wähle aus, welche Nächte ihr braucht.", "sending": "Wird gesendet", "eSend": "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.", "title": "Zimmer und Essen, Lukas & Celine"}, "en": {"back": "Back to the wedding page", "kicker": "Rooms and food", "intro": "So that we can plan the hotel rooms and the food, we need a quick reply from you. Even if you do not need a room, please tell us what you cannot eat.", "donep": "We have received your details and will be in touch once the rooms are confirmed.", "thanks": "Thank you!", "who": "Who are you?", "name": "Name (if there are several of you, all names please)", "contact": "Email or phone in case we have questions (optional)", "adults": "Adults", "kids": "Children", "foodh": "Food and requests", "food": "Vegetarian, vegan, allergies or intolerances? Please add the name if it only concerns one person.", "notes": "Anything else, for example accessibility or wishes", "nights": "Which nights?", "n2": "Friday to Sunday", "n2s": "two nights, arriving 6 August", "n1": "Saturday to Sunday", "n1s": "one night, arriving 7 August", "n0": "We do not need a room", "n0s": "we will arrange our own stay", "roomsh": "Which rooms?", "single": "Single room", "double": "Double room", "cot": "Cot", "send": "Send", "foot": "Questions? Just message us directly.", "ph": "For example: Anna is vegetarian, Tom cannot eat nuts", "eName": "Please enter your name.", "eNights": "Please choose which nights you need.", "sending": "Sending", "eSend": "Sorry, that did not work. Please try again in a moment.", "title": "Rooms and food, Lukas & Celine"}};
+  var T = {"de": {"back": "Zurück zur Hochzeitsseite", "kicker": "Zimmer im Hotel", "intro": "Damit wir die Zimmer im Hotel planen können, brauchen wir von euch eine kurze Rückmeldung. Auch wenn ihr kein Zimmer braucht, sagt uns bitte Bescheid.", "donep": "Wir haben eure Angaben erhalten und melden uns, sobald die Zimmer feststehen.", "thanks": "Danke!", "who": "Wer seid ihr?", "name": "Name (bei mehreren Personen bitte alle Namen)", "contact": "E-Mail oder Telefon für Rückfragen (optional)", "adults": "Erwachsene", "kids": "Kinder", "foodh": "Essen und Wünsche", "food": "Vegetarisch, vegan, Allergien oder Unverträglichkeiten? Bitte mit Namen, wenn es nur eine Person betrifft.", "notes": "Anmerkungen zum Zimmer, zum Beispiel Barrierefreiheit", "nights": "Welche Nächte?", "n2": "Freitag bis Sonntag", "n2s": "zwei Nächte, Anreise am 6. August", "n1": "Samstag bis Sonntag", "n1s": "eine Nacht, Anreise am 7. August", "n0": "Wir brauchen kein Zimmer", "n0s": "wir sorgen selbst für die Übernachtung", "roomsh": "Welche Zimmer?", "single": "Einzelzimmer", "double": "Doppelzimmer", "cot": "Kinderbett", "send": "Absenden", "foot": "Fragen? Schreibt uns einfach direkt.", "ph": "Zum Beispiel: Anna isst vegetarisch, Tom verträgt keine Nüsse", "eName": "Bitte trag deinen Namen ein.", "eNights": "Bitte wähle aus, welche Nächte ihr braucht.", "sending": "Wird gesendet", "eSend": "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.", "title": "Zimmer, Lukas & Celine", "notesh": "Noch etwas?", "other": "Weiter zu Essen und Wünsche"}, "en": {"back": "Back to the wedding page", "kicker": "Hotel rooms", "intro": "So that we can plan the hotel rooms, we need a quick reply from you. Please let us know even if you do not need a room.", "donep": "We have received your details and will be in touch once the rooms are confirmed.", "thanks": "Thank you!", "who": "Who are you?", "name": "Name (if there are several of you, all names please)", "contact": "Email or phone in case we have questions (optional)", "adults": "Adults", "kids": "Children", "foodh": "Food and requests", "food": "Vegetarian, vegan, allergies or intolerances? Please add the name if it only concerns one person.", "notes": "Notes about the room, for example accessibility", "nights": "Which nights?", "n2": "Friday to Sunday", "n2s": "two nights, arriving 6 August", "n1": "Saturday to Sunday", "n1s": "one night, arriving 7 August", "n0": "We do not need a room", "n0s": "we will arrange our own stay", "roomsh": "Which rooms?", "single": "Single room", "double": "Double room", "cot": "Cot", "send": "Send", "foot": "Questions? Just message us directly.", "ph": "For example: Anna is vegetarian, Tom cannot eat nuts", "eName": "Please enter your name.", "eNights": "Please choose which nights you need.", "sending": "Sending", "eSend": "Sorry, that did not work. Please try again in a moment.", "title": "Rooms, Lukas & Celine", "notesh": "Anything else?", "other": "Continue to food and requests"}};
   var lang = "de";
   try { if (localStorage.getItem("lc-lang") === "en") lang = "en"; } catch (e) {}
   var form = document.getElementById("form");
   var msg = document.getElementById("msg");
   var send = document.getElementById("send");
-  var rooms = document.getElementById("rooms");
 
   function applyLang() {
     document.documentElement.lang = lang;
     document.title = T[lang].title;
     Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (n) { n.textContent = T[lang][n.getAttribute("data-t")]; });
-    form.elements["essen"].placeholder = T[lang].ph;
+    if (form.elements["essen"]) form.elements["essen"].placeholder = T[lang].ph;
     document.getElementById("sprache").value = lang;
     document.getElementById("langBtn").textContent = lang === "de" ? "EN" : "DE";
     msg.textContent = "";
@@ -163,64 +158,35 @@
   });
   applyLang();
 
-  if (DEADLINE_TEXT) {
-    var d = document.getElementById("deadline");
-    d.textContent = DEADLINE_TEXT;
-    d.hidden = false;
-  }
-
   form.addEventListener("change", function () {
-    var v = (form.elements["naechte"].value || "");
-    rooms.classList.toggle("hidden", v === "Keine Übernachtung");
+    document.getElementById("rooms").classList.toggle("hidden", form.elements["naechte"].value === "Keine Übernachtung");
   });
+  function fail(key) { msg.className = "msg err"; msg.textContent = T[lang][key]; }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     msg.className = "msg";
     msg.textContent = "";
-
-    if (!form.elements["name"].value.trim()) {
-      msg.className = "msg err";
-      msg.textContent = T[lang].eName;
-      form.elements["name"].focus();
-      return;
-    }
-    if (!form.elements["naechte"].value) {
-      msg.className = "msg err";
-      msg.textContent = T[lang].eNights;
-      return;
-    }
-    if (FORMSPREE_ENDPOINT.indexOf("DEINE_FORM_ID") !== -1) {
-      msg.className = "msg err";
-      msg.textContent = "Das Formular ist noch nicht verbunden.";
-      return;
-    }
+    if (!form.elements["name"].value.trim()) { fail("eName"); form.elements["name"].focus(); return; }
+    if (!form.elements["naechte"].value) { fail("eNights"); return; }
+    if (form.elements["_gotcha"].value) return;
 
     send.disabled = true;
     send.textContent = T[lang].sending;
-
-    var request;
-    if (SHEET_ENDPOINT) {
-      if (form.elements["_gotcha"].value) return;
-      request = fetch(SHEET_ENDPOINT, { method: "POST", body: new URLSearchParams(new FormData(form)) })
-        .then(function (r) { return r.json(); })
-        .then(function (d) { if (!d.ok) throw new Error("sheet"); return { ok: true }; });
-    } else {
-      request = fetch(FORMSPREE_ENDPOINT, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) });
-    }
-
-    request.then(function (r) {
-      if (!r.ok) throw new Error("http " + r.status);
-      form.hidden = true;
-      document.getElementById("done").hidden = false;
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }).catch(function () {
-      send.disabled = false;
-      send.textContent = T[lang].send;
-      msg.className = "msg err";
-      msg.textContent = T[lang].eSend;
-    });
+    fetch(SHEET_ENDPOINT, { method: "POST", body: new URLSearchParams(new FormData(form)) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.ok) throw new Error("sheet");
+        form.hidden = true;
+        document.getElementById("done").hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }).catch(function () {
+        send.disabled = false;
+        send.textContent = T[lang].send;
+        fail("eSend");
+      });
   });
 </script>
+
 </body>
 </html>
