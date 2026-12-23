@@ -362,5 +362,4 @@ address { font-style: normal; font-size: 22px; line-height: 1.55; margin: 0 0 24
 .cells span.cur::after { background: var(--rose); height: 2px; }
 .cells span.full::after { background: var(--ink); }
 .gate-msg { color: #8d5f60; font-size: 17px; }
-.end-script { margin-top: .35em; text-shadow: none; }
 @media (min-width: 821px) { .links a[data-i18n="nav.reply"] { display: none; } }
