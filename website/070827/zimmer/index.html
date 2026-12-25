@@ -41,6 +41,9 @@
   .option:has(input:checked) strong { color: var(--rose); }
   .hidden { display: none; }
   #rooms { margin-top: 22px; }
+  .field small { display: block; font-size: .9em; font-style: italic; }
+  .price-note { font-size: 16px; font-style: italic; color: var(--soft); margin: 12px 0 0; }
+  #rooms .row { align-items: end; }
   .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 36px; }
   .top .back { margin: 0; }
   .top button { margin: 0; border: 0; padding: 6px 2px; font-size: 16px; letter-spacing: .08em; }
@@ -110,14 +113,17 @@
 
     <fieldset id="rooms">
       <legend data-t="roomsh">Welche Zimmer?</legend>
-      <div class="row">
-        <label class="field"><span data-t="single">Einzelzimmer</span>
+      <div class="row two">
+        <label class="field"><span><span data-t="single">Einzelzimmer</span> <small data-t="p75">ca. 75 €</small></span>
           <select name="einzelzimmer"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></label>
-        <label class="field"><span data-t="double">Doppelzimmer</span>
+        <label class="field"><span><span data-t="double">Doppelzimmer</span> <small data-t="p85">ca. 85 €</small></span>
           <select name="doppelzimmer"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+        <label class="field"><span><span data-t="family">Familienzimmer</span> <small data-t="p100">ca. 100 €</small></span>
+          <select name="familienzimmer"><option selected>0</option><option>1</option><option>2</option></select></label>
         <label class="field"><span data-t="cot">Kinderbett</span>
           <select name="kinderbett"><option selected>0</option><option>1</option><option>2</option></select></label>
       </div>
+      <p class="price-note" data-t="pnote">Preise pro Zimmer und Nacht. Die genauen Preise verhandeln wir noch.</p>
     </fieldset>
 
     <fieldset>
@@ -136,7 +142,7 @@
 <script>
   // Web-App der Google-Tabelle (Skript: sheet/antworten.gs)
   var SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxyxHsqvrXqSxUp8jDzTpHZQe3GlhT_3Pvy9mtXIM7ZxiwMUHT9XM4h9YAVy2n89eTcsg/exec";
-  var T = {"de": {"back": "Zurück zur Hochzeitsseite", "kicker": "Zimmer im Hotel", "intro": "Damit wir die Zimmer im Hotel planen können, brauchen wir von euch eine kurze Rückmeldung. Auch wenn ihr kein Zimmer braucht, sagt uns bitte Bescheid.", "donep": "Wir haben eure Angaben erhalten und melden uns, sobald die Zimmer feststehen.", "thanks": "Danke!", "who": "Wer seid ihr?", "name": "Name (bei mehreren Personen bitte alle Namen)", "contact": "E-Mail oder Telefon für Rückfragen (optional)", "adults": "Erwachsene", "kids": "Kinder", "foodh": "Essen und Wünsche", "food": "Vegetarisch, vegan, Allergien oder Unverträglichkeiten? Bitte mit Namen, wenn es nur eine Person betrifft.", "notes": "Anmerkungen zum Zimmer, zum Beispiel Barrierefreiheit", "nights": "Welche Nächte?", "n2": "Freitag bis Sonntag", "n2s": "zwei Nächte, Anreise am 6. August", "n1": "Samstag bis Sonntag", "n1s": "eine Nacht, Anreise am 7. August", "n0": "Wir brauchen kein Zimmer", "n0s": "wir sorgen selbst für die Übernachtung", "roomsh": "Welche Zimmer?", "single": "Einzelzimmer", "double": "Doppelzimmer", "cot": "Kinderbett", "send": "Absenden", "foot": "Fragen? Schreibt uns einfach direkt.", "ph": "Zum Beispiel: Anna isst vegetarisch, Tom verträgt keine Nüsse", "eName": "Bitte trag deinen Namen ein.", "eNights": "Bitte wähle aus, welche Nächte ihr braucht.", "sending": "Wird gesendet", "eSend": "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.", "title": "Zimmer, Lukas & Celine", "notesh": "Noch etwas?", "other": "Weiter zu Essen und Wünsche"}, "en": {"back": "Back to the wedding page", "kicker": "Hotel rooms", "intro": "So that we can plan the hotel rooms, we need a quick reply from you. Please let us know even if you do not need a room.", "donep": "We have received your details and will be in touch once the rooms are confirmed.", "thanks": "Thank you!", "who": "Who are you?", "name": "Name (if there are several of you, all names please)", "contact": "Email or phone in case we have questions (optional)", "adults": "Adults", "kids": "Children", "foodh": "Food and requests", "food": "Vegetarian, vegan, allergies or intolerances? Please add the name if it only concerns one person.", "notes": "Notes about the room, for example accessibility", "nights": "Which nights?", "n2": "Friday to Sunday", "n2s": "two nights, arriving 6 August", "n1": "Saturday to Sunday", "n1s": "one night, arriving 7 August", "n0": "We do not need a room", "n0s": "we will arrange our own stay", "roomsh": "Which rooms?", "single": "Single room", "double": "Double room", "cot": "Cot", "send": "Send", "foot": "Questions? Just message us directly.", "ph": "For example: Anna is vegetarian, Tom cannot eat nuts", "eName": "Please enter your name.", "eNights": "Please choose which nights you need.", "sending": "Sending", "eSend": "Sorry, that did not work. Please try again in a moment.", "title": "Rooms, Lukas & Celine", "notesh": "Anything else?", "other": "Continue to food and requests"}};
+  var T = {"de": {"family": "Familienzimmer", "p75": "ca. 75 €", "p85": "ca. 85 €", "p100": "ca. 100 €", "pnote": "Preise pro Zimmer und Nacht. Die genauen Preise verhandeln wir noch.", "back": "Zurück zur Hochzeitsseite", "kicker": "Zimmer im Hotel", "intro": "Damit wir die Zimmer im Hotel planen können, brauchen wir von euch eine kurze Rückmeldung. Auch wenn ihr kein Zimmer braucht, sagt uns bitte Bescheid.", "donep": "Wir haben eure Angaben erhalten und melden uns, sobald die Zimmer feststehen.", "thanks": "Danke!", "who": "Wer seid ihr?", "name": "Name (bei mehreren Personen bitte alle Namen)", "contact": "E-Mail oder Telefon für Rückfragen (optional)", "adults": "Erwachsene", "kids": "Kinder", "foodh": "Essen und Wünsche", "food": "Vegetarisch, vegan, Allergien oder Unverträglichkeiten? Bitte mit Namen, wenn es nur eine Person betrifft.", "notes": "Anmerkungen zum Zimmer, zum Beispiel Barrierefreiheit", "nights": "Welche Nächte?", "n2": "Freitag bis Sonntag", "n2s": "zwei Nächte, Anreise am 6. August", "n1": "Samstag bis Sonntag", "n1s": "eine Nacht, Anreise am 7. August", "n0": "Wir brauchen kein Zimmer", "n0s": "wir sorgen selbst für die Übernachtung", "roomsh": "Welche Zimmer?", "single": "Einzelzimmer", "double": "Doppelzimmer", "cot": "Kinderbett", "send": "Absenden", "foot": "Fragen? Schreibt uns einfach direkt.", "ph": "Zum Beispiel: Anna isst vegetarisch, Tom verträgt keine Nüsse", "eName": "Bitte trag deinen Namen ein.", "eNights": "Bitte wähle aus, welche Nächte ihr braucht.", "sending": "Wird gesendet", "eSend": "Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.", "title": "Zimmer, Lukas & Celine", "notesh": "Noch etwas?", "other": "Weiter zu Essen und Wünsche"}, "en": {"family": "Family room", "p75": "about €75", "p85": "about €85", "p100": "about €100", "pnote": "Prices per room and night. We are still negotiating the exact prices.", "back": "Back to the wedding page", "kicker": "Hotel rooms", "intro": "So that we can plan the hotel rooms, we need a quick reply from you. Please let us know even if you do not need a room.", "donep": "We have received your details and will be in touch once the rooms are confirmed.", "thanks": "Thank you!", "who": "Who are you?", "name": "Name (if there are several of you, all names please)", "contact": "Email or phone in case we have questions (optional)", "adults": "Adults", "kids": "Children", "foodh": "Food and requests", "food": "Vegetarian, vegan, allergies or intolerances? Please add the name if it only concerns one person.", "notes": "Notes about the room, for example accessibility", "nights": "Which nights?", "n2": "Friday to Sunday", "n2s": "two nights, arriving 6 August", "n1": "Saturday to Sunday", "n1s": "one night, arriving 7 August", "n0": "We do not need a room", "n0s": "we will arrange our own stay", "roomsh": "Which rooms?", "single": "Single room", "double": "Double room", "cot": "Cot", "send": "Send", "foot": "Questions? Just message us directly.", "ph": "For example: Anna is vegetarian, Tom cannot eat nuts", "eName": "Please enter your name.", "eNights": "Please choose which nights you need.", "sending": "Sending", "eSend": "Sorry, that did not work. Please try again in a moment.", "title": "Rooms, Lukas & Celine", "notesh": "Anything else?", "other": "Continue to food and requests"}};
   var lang = "de";
   try { if (localStorage.getItem("lc-lang") === "en") lang = "en"; } catch (e) {}
   var form = document.getElementById("form");
@@ -162,6 +168,19 @@
   form.addEventListener("change", function () {
     document.getElementById("rooms").classList.toggle("hidden", form.elements["naechte"].value === "Keine Übernachtung");
   });
+  // Familienzimmer steht in der Anmerkung, so passt es ohne Änderung in die Tabelle.
+  function daten() {
+    var d = new URLSearchParams(new FormData(form));
+    var familie = d.get("familienzimmer");
+    d.delete("familienzimmer");
+    if (d.get("naechte") === "Keine Übernachtung") {
+      ["einzelzimmer", "doppelzimmer", "kinderbett"].forEach(function (n) { d.set(n, "0"); });
+    } else if (familie !== "0") {
+      d.set("anmerkung", ["Familienzimmer: " + familie, d.get("anmerkung").trim()].filter(Boolean).join(". "));
+    }
+    return d;
+  }
+
   function fail(key) { msg.className = "msg err"; msg.textContent = T[lang][key]; }
 
   form.addEventListener("submit", function (e) {
@@ -174,7 +193,7 @@
 
     send.disabled = true;
     send.textContent = T[lang].sending;
-    fetch(SHEET_ENDPOINT, { method: "POST", body: new URLSearchParams(new FormData(form)) })
+    fetch(SHEET_ENDPOINT, { method: "POST", body: daten() })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d.ok) throw new Error("sheet");
